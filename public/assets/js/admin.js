@@ -1,7 +1,7 @@
 import { Compositor, fotoExemplo } from './compositor.js?v=528ded9f';
 import { Rastreador } from './rastreador.js?v=d941cc90';
 import { reais } from './config.js?v=12104be8';
-import { ESTILOS } from './estilos.js?v=d5c0644b';
+import { ESTILOS } from './estilos.js?v=8aa7c758';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos.filter(f => f != null)); return e; };

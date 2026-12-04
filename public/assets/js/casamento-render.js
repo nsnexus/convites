@@ -1,6 +1,6 @@
 // Página do convite de casamento: seções que entram ao rolar, ornamentos com parallax,
 // programação com marcador que acompanha a rolagem e confirmação pelo selo "RSVP".
-import { aplicarEstilo } from './estilos.js?v=d5c0644b';
+import { aplicarEstilo } from './estilos.js?v=8aa7c758';
 
 const h = (tag, props = {}, ...filhos) => {
   const e = document.createElement(tag);
@@ -35,13 +35,13 @@ export const nomesCasal = c => { const k = c.personalizacao?.casal || {}; return
 export const iniciaisCasal = c => { const k = c.personalizacao?.casal || {}; if (k.iniciais) return k.iniciais; const [a, b] = nomesCasal(c); return `${a[0] || ''}&${b[0] || ''}`; };
 
 let limpar = () => {};
-export function renderizarCasamento(raiz, c, { modo = 'real', aoConfirmar } = {}) {
+export function renderizarCasamento(raiz, c, { modo = 'real', aoConfirmar, animar: comAnimacao = modo !== 'editor', revelar } = {}) {
   const anterior = limpar; limpar = () => {}; anterior();
   const p = c.personalizacao || {}, b = p.blocos || {};
   const previa = modo !== 'real';
   const [n1, n2] = nomesCasal(c), dt = dataHora(c);
-  const main = h('main', { class: 'cs', id: 'detalhes' });
-  aplicarEstilo(main, { ...p, estilo: (p.estilo || '').startsWith('cas-') ? p.estilo : 'cas-bordo' });
+  const main = h('main', { class: `cs${comAnimacao ? '' : ' cs-estatico'}`, id: 'detalhes' });
+  const est = aplicarEstilo(main, { ...p, estilo: (p.estilo || '').startsWith('cas-') ? p.estilo : 'cas-bordo' });
 
   // capa
   const dataCurta = `${String(dt.getDate()).padStart(2, '0')} . ${String(dt.getMonth() + 1).padStart(2, '0')} . ${dt.getFullYear()}`;
@@ -136,7 +136,7 @@ export function renderizarCasamento(raiz, c, { modo = 'real', aoConfirmar } = {}
     h('p', { class: 'cs-rodape' }, 'Convite feito com ', h('a', { href: '/', target: '_top', text: 'NS Convites' })));
 
   raiz.replaceChildren(main);
-  animar(main, capa, secProg);
+  animar(main, capa, secProg, { estatico: !comAnimacao, espera: Promise.all([est.fontePronta, revelar]) });
   return main;
 }
 
@@ -178,12 +178,15 @@ function blocoRsvp(c, b, { previa, aoConfirmar, n1, n2 }) {
 }
 
 // entradas ao rolar, parallax dos ornamentos e marcador da programação
-function animar(main, capa, prog) {
+function animar(main, capa, prog, { estatico, espera }) {
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  requestAnimationFrame(() => capa.classList.add('ativa'));
+  if (estatico || reduz) { capa.classList.add('ativa'); main.querySelectorAll('.rv').forEach(el => el.classList.add('visto')); }
+  let vivo = true;
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
-  main.querySelectorAll('.rv').forEach(el => io.observe(el));
-  if (reduz) { main.querySelectorAll('.rv').forEach(el => el.classList.add('visto')); return; }
+  // a capa espera a fonte dos nomes e o fim da transição do vídeo
+  if (!estatico && !reduz) espera.then(() => { if (!vivo) return; capa.classList.add('ativa'); main.querySelectorAll('.rv').forEach(el => io.observe(el)); });
+  { const antes = limpar; limpar = () => { vivo = false; io.disconnect(); antes(); }; }
+  if (reduz) return;
   const orns = [...main.querySelectorAll('[data-paralaxe]')];
   let pedido = false;
   const quadro = () => {

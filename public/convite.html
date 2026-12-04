@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Você foi convidado</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a0d20">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=61a87fd0">
-<link rel="stylesheet" href="/assets/css/convite.css?v=1089c8f5">
-<link rel="stylesheet" href="/assets/css/casamento.css?v=ad7706f8">
+<link rel="stylesheet" href="/assets/css/convite.css?v=b35181c1">
+<link rel="stylesheet" href="/assets/css/casamento.css?v=43063bae">
 <style>
-body{background:#1a0d20;margin:0}
+body{background:#1a0d20;margin:0;transition:background-color .6s ease}
 .palco{position:fixed;inset:0;z-index:10;display:grid;place-items:center;overflow:hidden;background:#1a0d20}
 .palco[hidden],#convite[hidden]{display:none!important}
 body.abertura{overflow:hidden}
@@ -18,20 +21,51 @@ body.abertura #faixa{display:none}
 .palco .fundo{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(30px) brightness(.55);transform:scale(1.1)}
 .tela{position:relative;width:100%;height:100svh;overflow:hidden}
 .tela canvas{width:100%;height:100%;object-fit:cover;display:block}
-.abrir{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:16svh;border:0;background:linear-gradient(transparent 50%,rgba(26,13,32,.75));color:#fff;cursor:pointer;font:inherit}
-.abrir span{display:inline-flex;align-items:center;gap:.6em;font:700 1.25rem var(--disp);padding:.9em 1.6em;border-radius:999px;background:#fff;color:var(--tinta);animation:pulsa 1.8s ease-in-out infinite}
-@keyframes pulsa{50%{transform:scale(1.05)}}
-.som{position:fixed;z-index:20;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);cursor:pointer;display:grid;place-items:center}
-.descer{position:absolute;bottom:18px;left:50%;translate:-50% 0;color:#fff;text-decoration:none;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0;transition:opacity .6s}
-.descer.ver{opacity:1}
-.carregando{min-height:100svh;display:grid;place-items:center;color:#fff;text-align:center;padding:24px}
-/* dentro do editor (iframe): sem tela cheia */
+
+/* saída do vídeo: a imagem cresce, desfoca e some, revelando o convite por baixo */
+.palco.saindo{pointer-events:none;background:transparent;transition:background-color .2s}
+.palco.saindo .fundo{opacity:0;transition:opacity .8s ease}
+.palco.saindo .tela{animation:telaSai 1.15s cubic-bezier(.6,.05,.3,1) forwards}
+.palco.saindo .tela::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.65),transparent 65%);opacity:0;animation:clarao 1.15s ease forwards}
+@keyframes telaSai{0%{transform:none;filter:none;opacity:1}55%{opacity:1}100%{transform:scale(1.18);filter:blur(16px) brightness(1.3);opacity:0}}
+@keyframes clarao{30%{opacity:1}100%{opacity:0}}
+
+/* tela de abrir */
+.abrir{position:absolute;inset:0;display:grid;place-items:end center;padding:0 22px calc(9svh + env(safe-area-inset-bottom));border:0;background:linear-gradient(180deg,rgba(18,8,24,0) 35%,rgba(18,8,24,.78));color:#fff;cursor:pointer;font:inherit;transition:opacity .5s ease}
+.abrir.some{opacity:0;pointer-events:none}
+.abrir-cartao{display:grid;justify-items:center;gap:10px;text-align:center;max-width:340px;animation:abrirEntra 1.1s cubic-bezier(.2,.8,.2,1) both .2s}
+@keyframes abrirEntra{from{opacity:0;transform:translateY(24px)}}
+.abrir-sobre{font:600 .7rem/1.3 var(--f-corpo,var(--corpo));letter-spacing:.32em;text-transform:uppercase;opacity:.85}
+.abrir-nome{font:var(--f-titulo-peso,700) clamp(2rem,9vw,2.8rem)/1.1 var(--f-titulo,var(--disp));text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.35);font-synthesis:none}
+.abrir-nome:empty{display:none}
+.abrir-bt{position:relative;display:inline-flex;align-items:center;gap:.7em;margin-top:8px;font:700 1rem var(--f-corpo,var(--corpo));padding:.85em 1.5em .85em 1em;border-radius:999px;background:#fff;color:#1c1424}
+.abrir-bt i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--destaque,#e8336d);color:var(--sobre-destaque,#fff)}
+.abrir-bt::before{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(255,255,255,.55);animation:pulsa 2s ease-out infinite}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+.abrir.selo{background:linear-gradient(180deg,transparent 70%,rgba(18,8,24,.45))}
+.abrir.selo .abrir-sobre,.abrir.selo .abrir-nome{display:none}
+.abrir.selo .abrir-bt{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);letter-spacing:.04em}
+.abrir.selo .abrir-bt i{display:none}
+.abrir.selo .abrir-bt{padding:.8em 1.4em}
+
+.botao-vidro{position:fixed;z-index:20;border:0;cursor:pointer;color:#fff;background:rgba(20,10,26,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.som{top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.pular{right:14px;bottom:calc(18px + env(safe-area-inset-bottom));border-radius:999px;padding:.6em 1.1em;font:600 .85rem var(--corpo);display:inline-flex;gap:.4em;align-items:center;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.pular.ver{opacity:1;transform:none}
+body:not(.abertura) .pular{display:none}
+.carregando{min-height:100svh;display:grid;place-items:center;align-content:center;gap:16px;color:#fff;text-align:center;padding:24px;font:500 1rem var(--corpo)}
+.carregando::before{content:'';width:34px;height:34px;border-radius:50%;border:2.5px solid rgba(255,255,255,.2);border-top-color:#fff;animation:gira 1s linear infinite;justify-self:center}
+.carregando.erro::before{display:none}
+@keyframes gira{to{transform:rotate(1turn)}}
+/* dentro do editor (iframe) */
 .embed .palco{position:fixed;inset:0;height:100svh}
-.embed .tela{width:100%;height:100svh;border-radius:0;box-shadow:none}
+.embed .tela{width:100%;height:100svh}
 .embed .palco .fundo{display:none}
+.embed .som{display:none}
+@media (prefers-reduced-motion:reduce){.palco.saindo .tela{animation:none;opacity:0}.abrir-bt::before{animation:none}}
 </style>
 </head>
-<body>
+<body class="abertura">
 <div class="carregando" id="estado">Abrindo convite…</div>
 
 <div id="app" hidden>
@@ -41,15 +75,20 @@ body.abertura #faixa{display:none}
     <div class="tela">
       <canvas id="cv"></canvas>
       <video id="vd" class="vid-oculto" playsinline crossorigin="anonymous" preload="auto"></video>
-      <button class="abrir" id="abrir"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Toque para abrir</span></button>
-
+      <button class="abrir" id="abrir" type="button">
+        <span class="abrir-cartao">
+          <span class="abrir-sobre" id="abrirSobre">Você recebeu um convite</span>
+          <span class="abrir-nome" id="abrirNome"></span>
+          <span class="abrir-bt"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span id="abrirTexto">Toque para abrir</span></span>
+        </span>
+      </button>
     </div>
   </section>
-
-      <button class="som" id="som" aria-label="Ligar ou desligar o som" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26122E" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="ondas" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></button>
+  <button class="som botao-vidro" id="som" type="button" aria-label="Desligar o som" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="ondas" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></button>
+  <button class="pular botao-vidro" id="pular" type="button" hidden>Pular abertura <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
   <div id="convite" hidden></div>
 </div>
 
-<script type="module" src="/assets/js/convite.js?v=f8910e32"></script>
+<script type="module" src="/assets/js/convite.js?v=6bc28806"></script>
 </body>
 </html>

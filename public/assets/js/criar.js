@@ -1,5 +1,5 @@
 import { carregarModelos } from './compositor.js?v=528ded9f';
-import { ESTILOS, FONTES, estiloPorId, personalizacaoPadrao, carregarFontes, ehCasamento, estiloDoModelo } from './estilos.js?v=d5c0644b';
+import { ESTILOS, FONTES, estiloPorId, personalizacaoPadrao, carregarFontes, ehCasamento, estiloDoModelo } from './estilos.js?v=8aa7c758';
 import { CONFIG, reais, ligarSuporte, ligarPrecos, carregarConfig } from './config.js?v=12104be8';
 
 const $ = id => document.getElementById(id);
@@ -29,7 +29,8 @@ if (slugEditar) {
 let modelo = dados.modelos.find(m => m.id === (existente?.modelo || especial?.modelo?.id || qs.get('modelo'))) || dados.modelos[0];
 let pers = existente?.personalizacao?.estilo ? mesclar(personalizacaoPadrao(modelo.categoria), existente.personalizacao) : { ...personalizacaoPadrao(modelo.categoria), estilo: estiloDoModelo(modelo) };
 let ajuste = existente?.ajuste || { zoom: 1, x: .5, y: .5 };
-let fotoSrc = existente?.foto_url || sessionStorage.getItem('fotoTeste') || null, arquivoFoto = null;
+let fotoTeste = null; try { fotoTeste = sessionStorage.getItem('fotoTeste'); } catch {}
+let fotoSrc = existente?.foto_url || fotoTeste || null, arquivoFoto = null;
 if (!existente && fotoSrc) arquivoFoto = await (await fetch(fotoSrc)).blob();
 
 // ---------- prévia (iframe) ----------
@@ -41,8 +42,10 @@ function conectarPrevia() {
 }
 window.addEventListener('message', e => { if (e.source === iframe.contentWindow && e.origin === location.origin && e.data?.tipo === 'previa-pronta') conectarPrevia(); });
 iframe.addEventListener('load', conectarPrevia);
+// destino: para onde a prévia vai depois de atualizar ('inicio', 'video', 'foto', 'convite', 'ver-convite').
+// Quando vem de um evento (input), não é texto e a prévia fica onde está.
 function atualizar(destino) {
-  if (destino) destinoPrevia = destino;
+  if (typeof destino === 'string') destinoPrevia = destino;
   clearTimeout(agendado);
   agendado = setTimeout(async () => {
     if (!previaPronta) return;
@@ -72,7 +75,8 @@ function dadosPrevia() {
 function iniciaisAuto() { const a = $('nome1').value.trim(), b = $('nome2').value.trim(); return a && b ? `${a[0].toUpperCase()}&${b[0].toUpperCase()}` : ''; }
 function proximoSabado() { const d = new Date(Date.now() + 30 * 864e5); d.setDate(d.getDate() + (6 - d.getDay())); return d.toISOString().slice(0, 10); }
 document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => iframe.contentWindow.irPara?.(b.dataset.ir));
-$('verFone').onclick = () => { $('lado').classList.add('aberto'); atualizar(); };
+// no celular, "Ver prévia" abre o convite em tela cheia já do começo, como o convidado recebe
+$('verFone').onclick = () => { $('lado').classList.add('aberto'); atualizar('inicio'); };
 $('fecharFone').onclick = () => $('lado').classList.remove('aberto');
 
 // ---------- 1. abertura e foto ----------
@@ -260,10 +264,10 @@ function pintarEstilos() {
     if (g !== grupoAtual) { grupoAtual = g; const t = document.createElement('p'); t.className = 'grupo-estilos'; t.textContent = g === 'min' ? 'Minimalistas' : g === 'casamento' ? 'Casamento' : 'Temáticos'; box.append(t); }
     const b = document.createElement('button'); b.type = 'button'; b.className = 'estilo'; b.setAttribute('aria-pressed', e.id === pers.estilo);
     b.innerHTML = `<span class="amostra" aria-hidden="true">Aa<i></i></span><span class="nome"></span>`;
-    const a = b.querySelector('.amostra'); a.style.background = e.cores.fundo; a.style.color = e.cores.texto; a.style.fontFamily = FONTES[e.titulo].css;
+    const a = b.querySelector('.amostra'); a.style.background = e.cores.fundo; a.style.color = e.cores.texto; a.style.fontFamily = FONTES[e.titulo].css; a.style.fontWeight = FONTES[e.titulo].peso;
     a.querySelector('i').style.background = e.cores.destaque;
     b.querySelector('.nome').textContent = e.nome;
-    b.onclick = () => { pers.estilo = e.id; pers.cores = { destaque: '', fundo: '' }; pers.fonte = ''; pintarEstilos(); atualizar(); iframe.contentWindow.irPara?.('convite'); };
+    b.onclick = () => { pers.estilo = e.id; pers.cores = { destaque: '', fundo: '' }; pers.fonte = ''; pintarEstilos(); atualizar('convite'); };
     box.append(b);
   });
   const e = estiloPorId(pers.estilo);
@@ -277,14 +281,14 @@ function pintarFontes() {
   const base = FONTES[estiloPorId(pers.estilo).titulo];
   const atual = FONTES[pers.fonte] || base;
   $('fonteAtual').textContent = pers.fonte ? atual.nome : 'Padrão do estilo';
-  $('fonteAtual').style.fontFamily = atual.css;
+  $('fonteAtual').style.fontFamily = atual.css; $('fonteAtual').style.fontWeight = atual.peso;
   const box = $('fontesOpcoes'); box.textContent = '';
   const exemplo = ehCasamento(modelo) ? ([$('nome1').value.trim(), $('nome2').value.trim()].filter(Boolean).join(' & ') || 'Laura & Rafael') : ($('homenageado').value.trim() || 'Seu convite');
   for (const [chave, fonte] of [['', { ...base, nome: 'Padrão do estilo' }], ...Object.entries(FONTES)]) {
     const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'fonte-opcao';
     bt.setAttribute('aria-pressed', String(chave === pers.fonte));
     const nome = document.createElement('small'); nome.textContent = fonte.nome;
-    const amostra = document.createElement('span'); amostra.textContent = exemplo; amostra.style.fontFamily = fonte.css;
+    const amostra = document.createElement('span'); amostra.textContent = exemplo; amostra.style.fontFamily = fonte.css; amostra.style.fontWeight = fonte.peso;
     bt.append(nome, amostra);
     bt.onclick = () => { pers.fonte = chave; $('fonte').value = chave; pintarFontes(); atualizar('convite'); $('fontesMenu').open = false; $('fontesMenu').querySelector('summary').focus(); };
     box.append(bt);
@@ -292,10 +296,10 @@ function pintarFontes() {
 }
 $('fontesMenu').addEventListener('toggle', () => { if ($('fontesMenu').open) pintarFontes(); });
 
-$('corDestaque').oninput = e => { pers.cores.destaque = e.target.value; atualizar(); };
-$('corFundo').oninput = e => { pers.cores.fundo = e.target.value; atualizar(); };
+$('corDestaque').oninput = e => { pers.cores.destaque = e.target.value; atualizar('ver-convite'); };
+$('corFundo').oninput = e => { pers.cores.fundo = e.target.value; atualizar('ver-convite'); };
 $('fonte').onchange = e => { pers.fonte = e.target.value; atualizar(); };
-document.querySelectorAll('[data-reset]').forEach(b => b.onclick = () => { pers.cores[b.dataset.reset] = ''; pintarEstilos(); atualizar(); });
+document.querySelectorAll('[data-reset]').forEach(b => b.onclick = () => { pers.cores[b.dataset.reset] = ''; pintarEstilos(); atualizar('ver-convite'); });
 pintarEstilos();
 
 // ---------- 4. blocos ----------
@@ -303,7 +307,7 @@ const caminho = (obj, p) => p.split('.').reduce((o, k) => o[k], obj);
 const definir = (obj, p, v) => { const ks = p.split('.'); const ult = ks.pop(); ks.reduce((o, k) => o[k], obj)[ult] = v; };
 document.querySelectorAll('.liga').forEach(cb => {
   cb.checked = !!caminho(pers.blocos, cb.dataset.bloco);
-  cb.onchange = () => { definir(pers.blocos, cb.dataset.bloco, cb.checked); atualizar(); if (cb.checked) iframe.contentWindow.irPara?.('convite'); };
+  cb.onchange = () => { definir(pers.blocos, cb.dataset.bloco, cb.checked); atualizar('ver-convite'); };
 });
 function pintarProg() {
   const box = $('progItens'); box.textContent = '';
@@ -400,7 +404,7 @@ $('form').onsubmit = async e => {
   if (existente) {
     const corpo = { slug: existente.slug, homenageado: cas ? `${$('nome1').value.trim()} & ${$('nome2').value.trim()}` : $('homenageado').value, idade: $('idade').value, titulo: $('tituloConvite').value, data: $('data').value, hora: $('hora').value,
       local: $('local').value, endereco: $('endereco').value, recado: $('recado').value, personalizacao: pers, ajuste };
-    const token = JSON.parse(localStorage.getItem('nsPedidos') || '{}')[existente.slug]?.token;
+    let token; try { token = JSON.parse(localStorage.getItem('nsPedidos') || '{}')[existente.slug]?.token; } catch {}
     try {
       let r = token ? await fetch(`/api/convites/${existente.slug}`, { method: 'PATCH', headers: { 'content-type': 'application/json', 'x-token': token }, body: JSON.stringify(corpo) }) : null;
       if (!r || r.status === 403) r = await fetch('/api/conta/convites', { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) });
@@ -426,8 +430,8 @@ $('form').onsubmit = async e => {
   try {
     const r = await fetch('/api/convites', { method: 'POST', body: fd }); const j = await r.json();
     if (!r.ok) throw new Error(j.erro || 'Não foi possível salvar o pedido.');
-    const meus = JSON.parse(localStorage.getItem('nsPedidos') || '{}'); meus[j.slug] = { id: j.id, token: j.token }; localStorage.setItem('nsPedidos', JSON.stringify(meus));
-    sessionStorage.removeItem('fotoTeste');
+    // o pedido já foi salvo: se o navegador bloquear o armazenamento, segue mesmo assim (não pode virar pedido duplicado)
+    try { const meus = JSON.parse(localStorage.getItem('nsPedidos') || '{}'); meus[j.slug] = { id: j.id, token: j.token }; localStorage.setItem('nsPedidos', JSON.stringify(meus)); sessionStorage.removeItem('fotoTeste'); } catch {}
     location.href = `/c/${j.slug}`;
   } catch (err) { mostrarErro(err.message + ' Tente de novo em instantes.'); bt.disabled = false; bt.textContent = 'Ver convite pronto'; }
 };

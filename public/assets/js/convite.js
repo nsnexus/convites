@@ -1,12 +1,13 @@
 import { Compositor, carregarModelos, fotoExemplo } from './compositor.js?v=528ded9f';
-import { renderizarConvite, tituloDe } from './convite-render.js?v=74648e59';
-import { renderizarCasamento, iniciaisCasal, nomesCasal } from './casamento-render.js?v=0f873d99';
-import { ehCasamento } from './estilos.js?v=d5c0644b';
+import { renderizarConvite, tituloDe } from './convite-render.js?v=78e87856';
+import { renderizarCasamento, iniciaisCasal, nomesCasal } from './casamento-render.js?v=d0905936';
+import { ehCasamento, aplicarEstilo } from './estilos.js?v=8aa7c758';
 import { CONFIG, reais } from './config.js?v=12104be8';
 
 const $ = id => document.getElementById(id);
 const embed = new URLSearchParams(location.search).has('embed');
 const slug = location.pathname.split('/').filter(Boolean).pop();
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Convite de exemplo (/c/exemplo), sem banco
 const EXEMPLO = {
@@ -21,30 +22,51 @@ const EXEMPLO = {
 };
 
 let comp, modeloAtual, fotoAtual;
-const vd = $('vd');
-let mostrandoAbertura = true;
+const vd = $('vd'), palco = $('abertura');
+let mostrandoAbertura = true, saida;
+// a capa do convite só anima depois que o vídeo saiu da frente
+let revelarOk, revelar;
+const novaRevelacao = () => { revelar = new Promise(ok => { revelarOk = ok; }); };
+novaRevelacao();
+
 function mostrarAbertura() {
+  clearTimeout(saida);
   mostrandoAbertura = true;
   document.body.classList.add('abertura');
-  $('abertura').hidden = false;
+  palco.classList.remove('saindo');
+  palco.hidden = false;
   $('convite').hidden = true;
   scrollTo({ top: 0, behavior: 'instant' });
 }
-function mostrarConvite() {
+// vídeo → convite: o convite já fica pronto por baixo e o vídeo sai com zoom, desfoque e um clarão
+function mostrarConvite({ transicao = true } = {}) {
+  if (!mostrandoAbertura) return;
   mostrandoAbertura = false;
-  vd.pause();
-  $('abertura').hidden = true;
+  $('pular').classList.remove('ver');
   $('convite').hidden = false;
   document.body.classList.remove('abertura');
   scrollTo({ top: 0, behavior: 'instant' });
+  if (transicao && !reduz) {
+    palco.classList.add('saindo');
+    setTimeout(() => revelarOk(), 420);
+    saida = setTimeout(() => { palco.hidden = true; palco.classList.remove('saindo'); vd.pause(); }, 1200);
+  } else { palco.hidden = true; vd.pause(); revelarOk(); }
 }
 vd.loop = false;
-vd.addEventListener('ended', mostrarConvite);
-mostrarAbertura();
+vd.addEventListener('ended', () => mostrarConvite());
+
+// tela de abrir com o nome, nas cores e fontes do convite
+function telaAbrir(c, modelo) {
+  const selo = modelo?.tipo === 'selo';
+  $('abrir').classList.toggle('selo', selo);
+  $('abrirTexto').textContent = selo ? 'Toque no selo para abrir' : 'Toque para abrir';
+  $('abrirNome').textContent = selo ? '' : tituloDe(c);
+  aplicarEstilo($('abrir'), c.personalizacao || {}, { marcar: false });
+}
 
 // iniciais: para vídeos de selo (casamento), vai no selo no lugar da foto
 async function montarVideo(modelo, foto, ajuste, iniciais) {
-  if (!comp) { comp = new Compositor($('cv'), vd, modelo); vd.src = modelo.video; }
+  if (!comp) { comp = new Compositor($('cv'), vd, modelo); vd.src = modelo.video; vd.addEventListener('loadeddata', () => comp.desenhar()); }
   else if (modeloAtual?.id !== modelo.id) comp.trocarModelo(modelo);
   modeloAtual = modelo;
   $('fundo').style.backgroundImage = `url(${modelo.poster})`;
@@ -53,35 +75,63 @@ async function montarVideo(modelo, foto, ajuste, iniciais) {
   if (ajuste) comp.definirAjuste(ajuste);
 }
 const renderizar = (modelo, ...args) => (ehCasamento(modelo) ? renderizarCasamento : renderizarConvite)(...args);
+// fundo da página e barra do navegador na cor do convite
+function corDaPagina(main) {
+  const cor = main?.style.getPropertyValue('--fundo');
+  if (!cor) return;
+  document.body.style.backgroundColor = cor;
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', cor);
+}
+
+// "Pular abertura" aparece alguns segundos depois do vídeo começar
+let tPular;
+function tocarVideo({ som = false } = {}) {
+  vd.muted = !som;
+  vd.play().catch(() => { vd.muted = true; vd.play().catch(() => {}); });
+  clearTimeout(tPular); $('pular').hidden = false; $('pular').classList.remove('ver');
+  tPular = setTimeout(() => { if (mostrandoAbertura && !vd.paused) $('pular').classList.add('ver'); }, 2200);
+}
+$('pular').onclick = () => mostrarConvite();
 
 if (embed) {
-  // Prévia dentro do editor: o /criar chama window.atualizarPrevia(dados)
+  // Prévia dentro do editor: o /criar chama window.atualizarPrevia(dados) e window.irPara(onde)
   document.body.classList.add('embed');
-  $('estado').remove(); $('app').hidden = false; $('abrir').remove();
+  $('estado').remove(); $('app').hidden = false;
   vd.muted = true;
-  let modoPrevia = 'video';
-  $('som').remove();
-  window.atualizarPrevia = async (c) => {
-    const mudouModelo = modeloAtual?.id !== c.modelo_dados.id;
-    await montarVideo(c.modelo_dados, c.foto_url, c.ajuste, iniciaisCasal(c));
-    renderizar(c.modelo_dados, $('convite'), c, { modo: 'editor' });
-    if (mudouModelo) { modoPrevia = 'video'; mostrarAbertura(); vd.currentTime = 0; }
-    if (mostrandoAbertura && modoPrevia === 'video' && vd.paused && !vd.ended) vd.play().catch(() => {});
+  let ultimo, estado = 'inicio';
+  const desenhar = animado => {
+    const main = renderizar(ultimo.modelo_dados, $('convite'), ultimo, { modo: 'editor', animar: animado, revelar });
+    corDaPagina(main);
   };
+  window.atualizarPrevia = async (c) => {
+    ultimo = c;
+    await montarVideo(c.modelo_dados, c.foto_url, c.ajuste, iniciaisCasal(c));
+    telaAbrir(c, c.modelo_dados);
+    // com o convite à mostra, só atualiza o conteúdo (sem repetir as animações a cada letra digitada)
+    desenhar(estado !== 'convite');
+  };
+  const pararVideo = () => { vd.pause(); clearTimeout(tPular); $('pular').classList.remove('ver'); };
   window.irPara = (onde) => {
-    modoPrevia = onde;
-    if (onde === 'convite') return mostrarConvite();
-    if (!modeloAtual) return;
-    mostrarAbertura();
-    if (onde === 'foto') {
+    if (!modeloAtual || !ultimo) return;
+    if (onde === 'ver-convite' && estado === 'convite') return; // já está no convite: não repete as animações
+    if (onde === 'convite' || onde === 'ver-convite') {
+      if (estado === 'convite') { revelarOk(); desenhar(true); scrollTo({ top: 0, behavior: 'instant' }); return; }
+      estado = 'convite'; $('abrir').classList.add('some'); desenhar(true); mostrarConvite(); return;
+    }
+    novaRevelacao(); mostrarAbertura(); desenhar(true);
+    if (onde === 'inicio') {
+      estado = 'inicio'; pararVideo(); vd.currentTime = modeloAtual.tipo === 'selo' ? .01 : 0; $('abrir').classList.remove('some');
+    } else if (onde === 'foto') {
+      estado = 'foto'; pararVideo(); $('abrir').classList.add('some');
       const tempo = modeloAtual.tipo === 'selo' ? 0 : modeloAtual.inicio / modeloAtual.fps + 1.4;
-      vd.pause();
       vd.currentTime = Number.isFinite(vd.duration) ? Math.min(vd.duration - .05, tempo) : tempo;
     } else {
-      vd.currentTime = 0;
-      vd.play().catch(() => {});
+      estado = 'video'; $('abrir').classList.add('some'); vd.currentTime = 0; tocarVideo();
     }
   };
+  $('abrir').onclick = () => { estado = 'video'; $('abrir').classList.add('some'); vd.currentTime = 0; tocarVideo({ som: true }); };
+  vd.addEventListener('ended', () => { estado = 'convite'; });
+  $('pular').addEventListener('click', () => { estado = 'convite'; });
   window.parent.postMessage({ tipo: 'previa-pronta' }, location.origin);
 } else {
   let c;
@@ -92,46 +142,46 @@ if (embed) {
       if (!r.ok) throw new Error(r.status === 404 ? 'Convite não encontrado. Confira o link que você recebeu.' : 'Não foi possível abrir o convite agora. Tente de novo em instantes.');
       c = await r.json();
     }
-  } catch (e) { $('estado').textContent = e.message; throw e; }
+  } catch (e) { $('estado').textContent = e.message; $('estado').classList.add('erro'); throw e; }
 
   let modelo = c.modelo_dados;
   if (!modelo) { const { modelos } = await carregarModelos(); modelo = modelos.find(m => m.id === c.modelo) || modelos[0]; }
   const casamento = ehCasamento(modelo);
   document.title = casamento ? `Casamento ${nomesCasal(c).join(' & ')}` : `${tituloDe(c)} | Convite`;
   await montarVideo(modelo, c.foto_url, c.ajuste, iniciaisCasal(c));
-  vd.addEventListener('loadeddata', () => comp.desenhar(), { once: true });
-  renderizar(modelo, $('convite'), c, {
-    modo: c.previa ? 'previa' : 'real',
+  telaAbrir(c, modelo);
+  const main = renderizar(modelo, $('convite'), c, {
+    modo: c.previa ? 'previa' : 'real', revelar,
     aoConfirmar: async corpo => {
       if (c.slug === 'exemplo') return;
       const r = await fetch('/api/rsvp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) });
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).erro || 'A resposta não foi enviada. Verifique a internet e tente de novo.');
     },
   });
+  corDaPagina(main);
   if (c.previa) faixaPrevia(c);
   $('estado').remove(); $('app').hidden = false;
 
   let musica;
   if (c.musica_url) { musica = new Audio(c.musica_url); musica.loop = true; }
-  if (casamento) {
-    // abertura do casamento: o vídeo fica parado no envelope até a pessoa tocar no selo
-    $('abrir').querySelector('span').lastChild.textContent = 'Toque no selo para abrir';
-    $('abrir').style.background = 'transparent';
-    vd.addEventListener('loadeddata', () => { vd.currentTime = .01; }, { once: true });
-
-  }
+  // abertura do casamento: o vídeo fica parado no envelope até a pessoa tocar no selo
+  if (casamento) vd.addEventListener('loadeddata', () => { vd.currentTime = .01; }, { once: true });
   $('abrir').onclick = () => {
-    $('abrir').remove(); $('som').hidden = false;
-    vd.muted = false; vd.play().catch(() => { vd.muted = true; vd.play(); });
+    $('abrir').classList.add('some'); setTimeout(() => $('abrir').remove(), 500);
+    $('som').hidden = false;
+    tocarVideo({ som: true });
   };
   vd.addEventListener('ended', () => { if (musica && !vd.muted) musica.play().catch(() => {}); });
-  $('som').onclick = () => { const mudo = !vd.muted; vd.muted = mudo; if (musica) musica.muted = mudo; $('ondas').style.display = mudo ? 'none' : ''; };
+  $('pular').addEventListener('click', () => { if (musica && !vd.muted) musica.play().catch(() => {}); });
+  $('som').onclick = () => {
+    const mudo = !vd.muted; vd.muted = mudo; if (musica) { musica.muted = mudo; if (!mudo && !mostrandoAbertura && musica.paused) musica.play().catch(() => {}); }
+    $('ondas').style.display = mudo ? 'none' : ''; $('som').setAttribute('aria-label', mudo ? 'Ligar o som' : 'Desligar o som');
+  };
 }
 
 // Faixa da prévia: aparece enquanto o convite não foi pago
 function faixaPrevia(c) {
-  const meus = JSON.parse(localStorage.getItem('nsPedidos') || '{}');
-  const meu = meus[c.slug];
+  let meu; try { meu = JSON.parse(localStorage.getItem('nsPedidos') || '{}')[c.slug]; } catch {}
   const f = $('faixa'); f.className = 'cv-faixa-previa';
   const txt = document.createElement('span');
   txt.innerHTML = '<b>Prévia do convite.</b> ';

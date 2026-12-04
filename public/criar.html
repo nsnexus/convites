@@ -12,9 +12,13 @@
 .lado{position:sticky;top:84px}
 .fone{width:min(340px,84vw);aspect-ratio:9/18.5;margin:0 auto;border-radius:42px;background:var(--tinta);padding:10px;box-shadow:0 40px 80px -30px rgba(38,18,46,.55)}
 .fone iframe{width:100%;height:100%;border:0;border-radius:32px;background:#1a0d20;display:block}
-.ir{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-.ir button{font:600 .85rem var(--corpo);border:0;background:var(--lilas);border-radius:999px;padding:.5em .95em;cursor:pointer}
+.fone-rot{text-align:center;font-size:.82rem;color:var(--tinta-2);margin-top:14px;letter-spacing:.02em}
+.ir{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.ir button{display:inline-flex;align-items:center;gap:.45em;font:600 .86rem var(--corpo);border:0;background:var(--lilas);color:var(--tinta);border-radius:999px;padding:.6em 1.05em;cursor:pointer;transition:background .15s}
 .ir button:hover{background:var(--linha)}
+.ir .ir-play{background:var(--tinta);color:#fff}
+.ir .ir-play:hover{background:#3a2145}
+@media (max-width:900px){.fone-rot{color:#e9ddf0}.ir button,.ir button:hover{background:rgba(255,255,255,.16);color:#fff}.ir .ir-play,.ir .ir-play:hover{background:#fff;color:var(--tinta)}}
 .criar h1{font-size:clamp(2.2rem,5vw,3.2rem);margin-bottom:6px}
 .sub-h{color:var(--tinta-2)}
 .etapa{padding:30px 0;border-top:1px solid var(--linha)}
@@ -140,13 +144,17 @@ body:not(.modo-casamento) .so-casamento,body.modo-casamento .so-festa{display:no
     <button class="fechar-fone" id="fecharFone" aria-label="Fechar prévia">×</button>
     <div>
       <div class="fone"><iframe id="previa" src="/convite?embed=1" title="Prévia do convite" allow="autoplay"></iframe></div>
-      <div class="ir"><button type="button" data-ir="video">Abertura</button><button type="button" data-ir="foto">Foto na moldura</button><button type="button" data-ir="convite">Convite</button></div>
+      <p class="fone-rot" aria-live="polite">Assim o convidado recebe o seu convite</p>
+      <div class="ir">
+        <button type="button" class="ir-play" data-ir="inicio"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Assistir do início</button>
+        <button type="button" data-ir="convite">Pular para o convite</button>
+      </div>
     </div>
   </aside>
 
   <form id="form" novalidate>
     <h1 id="titulo">Monte seu convite</h1>
-    <p class="sub-h" id="subtitulo">Tudo o que você muda aparece na prévia ao lado, do jeito que o convidado vai ver.</p>
+    <p class="sub-h" id="subtitulo">Tudo o que você muda aparece na prévia, do jeito que o convidado vai ver: abertura, foto e convite.</p>
     <div class="especial" id="especialInfo" hidden><strong>Pedido especial</strong><p id="especialDesc"></p></div>
 
     <section class="etapa">
@@ -282,6 +290,6 @@ body:not(.modo-casamento) .so-casamento,body.modo-casamento .so-festa{display:no
   </form>
 </div>
 </main>
-<script type="module" src="/assets/js/criar.js?v=4857082d"></script>
+<script type="module" src="/assets/js/criar.js?v=c57d1f59"></script>
 </body>
 </html>

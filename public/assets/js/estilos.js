@@ -29,24 +29,32 @@ export const ESTILOS = [
   { id: 'cas-marfim',  nome: 'Marfim', grupo: 'casamento', cores: { fundo: '#f8f4ec', texto: '#2f2a24', destaque: '#a6874f' }, titulo: 'italiana',   corpo: 'Cormorant Garamond' },
 ];
 
-// Fontes de título que o cliente pode escolher
+// Fontes de título que o cliente pode escolher.
+// peso = o peso que a fonte realmente tem (evita o "negrito falso" que o navegador inventa).
 export const FONTES = {
-  cormorant: { nome: 'Elegante', css: "'Cormorant Garamond', serif", google: 'Cormorant+Garamond:wght@500;700' },
-  playfair:  { nome: 'Clássica', css: "'Playfair Display', serif", google: 'Playfair+Display:ital,wght@0,700;1,600' },
-  dancing:   { nome: 'Manuscrita', css: "'Dancing Script', cursive", google: 'Dancing+Script:wght@600;700' },
-  pacifico:  { nome: 'Divertida', css: "'Pacifico', cursive", google: 'Pacifico' },
-  fredoka:   { nome: 'Infantil', css: "'Fredoka', sans-serif", google: 'Fredoka:wght@500;700' },
-  montserrat:{ nome: 'Moderna', css: "'Montserrat', sans-serif", google: 'Montserrat:wght@600;800' },
-  unbounded: { nome: 'Futurista', css: "'Unbounded', sans-serif", google: 'Unbounded:wght@600;800' },
-  bebas:     { nome: 'Impacto', css: "'Bebas Neue', sans-serif", google: 'Bebas+Neue' },
-  bangers:   { nome: 'Gibi', css: "'Bangers', cursive", google: 'Bangers' },
-  amatic:    { nome: 'Artesanal', css: "'Amatic SC', cursive", google: 'Amatic+SC:wght@700' },
-  greatvibes:{ nome: 'Caligrafia', css: "'Great Vibes', cursive", google: 'Great+Vibes' },
-  pinyon:    { nome: 'Caligrafia fina', css: "'Pinyon Script', cursive", google: 'Pinyon+Script' },
-  italiana:  { nome: 'Italiana', css: "'Italiana', serif", google: 'Italiana' },
+  cormorant: { nome: 'Elegante', css: "'Cormorant Garamond', serif", google: 'Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600', peso: 600 },
+  playfair:  { nome: 'Clássica', css: "'Playfair Display', serif", google: 'Playfair+Display:ital,wght@0,500;0,700;1,500;1,700', peso: 700 },
+  bodoni:    { nome: 'Editorial', css: "'Bodoni Moda', serif", google: 'Bodoni+Moda:ital,wght@0,500;0,700;1,500', peso: 500 },
+  cinzel:    { nome: 'Romana', css: "'Cinzel', serif", google: 'Cinzel:wght@500;700', peso: 500 },
+  italiana:  { nome: 'Italiana', css: "'Italiana', serif", google: 'Italiana', peso: 400 },
+  dancing:   { nome: 'Manuscrita', css: "'Dancing Script', cursive", google: 'Dancing+Script:wght@600;700', peso: 700 },
+  greatvibes:{ nome: 'Caligrafia', css: "'Great Vibes', cursive", google: 'Great+Vibes', peso: 400 },
+  pinyon:    { nome: 'Caligrafia fina', css: "'Pinyon Script', cursive", google: 'Pinyon+Script', peso: 400 },
+  parisienne:{ nome: 'Romântica', css: "'Parisienne', cursive", google: 'Parisienne', peso: 400 },
+  pacifico:  { nome: 'Divertida', css: "'Pacifico', cursive", google: 'Pacifico', peso: 400 },
+  fredoka:   { nome: 'Infantil', css: "'Fredoka', sans-serif", google: 'Fredoka:wght@500;600;700', peso: 600 },
+  lilita:    { nome: 'Festa', css: "'Lilita One', sans-serif", google: 'Lilita+One', peso: 400 },
+  montserrat:{ nome: 'Moderna', css: "'Montserrat', sans-serif", google: 'Montserrat:wght@500;600;700;800', peso: 700 },
+  unbounded: { nome: 'Futurista', css: "'Unbounded', sans-serif", google: 'Unbounded:wght@500;700', peso: 700 },
+  abril:     { nome: 'Revista', css: "'Abril Fatface', serif", google: 'Abril+Fatface', peso: 400 },
+  bebas:     { nome: 'Impacto', css: "'Bebas Neue', sans-serif", google: 'Bebas+Neue', peso: 400 },
+  bangers:   { nome: 'Gibi', css: "'Bangers', cursive", google: 'Bangers', peso: 400 },
+  amatic:    { nome: 'Artesanal', css: "'Amatic SC', cursive", google: 'Amatic+SC:wght@700', peso: 700 },
 };
-const CORPO_GOOGLE = { Lato: 'Lato:wght@400;700', Nunito: 'Nunito:wght@400;700', Karla: 'Karla:wght@400;700', Manrope: 'Manrope:wght@400;700',
-  Barlow: 'Barlow:wght@400;600', 'Cormorant Garamond': 'Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600', 'Comic Neue': 'Comic+Neue:wght@400;700', Quicksand: 'Quicksand:wght@400;600', 'Josefin Sans': 'Josefin+Sans:wght@400;600' };
+// fontes manuscritas: ficam melhores sem caixa alta e com um pouco mais de tamanho
+export const FONTES_CURSIVAS = new Set(['dancing', 'greatvibes', 'pinyon', 'parisienne', 'pacifico']);
+const CORPO_GOOGLE = { Lato: 'Lato:ital,wght@0,400;0,700;1,400', Nunito: 'Nunito:ital,wght@0,400;0,600;0,700;1,400', Karla: 'Karla:ital,wght@0,400;0,600;0,700;1,400', Manrope: 'Manrope:wght@400;600;700',
+  Barlow: 'Barlow:ital,wght@0,400;0,600;0,700;1,400', 'Cormorant Garamond': 'Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600', 'Comic Neue': 'Comic+Neue:ital,wght@0,400;0,700;1,400', Quicksand: 'Quicksand:wght@400;600;700', 'Josefin Sans': 'Josefin+Sans:ital,wght@0,400;0,600;1,400' };
 
 // Estilo sugerido para cada categoria da vitrine
 export const ESTILO_DA_CATEGORIA = { '15-anos': 'princesa', futebol: 'esportivo', herois: 'hq', aventura: 'jardim', casamento: 'cas-bordo' };
@@ -63,28 +71,38 @@ function mistura(a, b, t) {
 const luz = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255); return .2126 * r + .7152 * g + .0722 * b; };
 // luminância relativa (WCAG) e qual texto contrasta mais sobre uma cor
 const lumRel = h => { const v = [1, 3, 5].map(i => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
-const textoSobre = h => { const L = lumRel(h); return (1.05 / (L + .05)) >= ((L + .05) / (lumRel('#141414') + .05)) ? '#ffffff' : '#141414'; };
+// texto sobre a cor de destaque: branco quando dá leitura; senão o tom escuro do próprio convite (fica mais elegante que preto puro)
+const textoSobre = (h, escuro = '#141414') => { const L = lumRel(h); const esc = lumRel(escuro) < .06 ? escuro : '#141414'; return (1.05 / (L + .05)) >= 3.4 || (1.05 / (L + .05)) >= ((L + .05) / (lumRel(esc) + .05)) ? '#ffffff' : esc; };
 
 // Aplica estilo + ajustes do cliente num elemento (variáveis CSS) e carrega as fontes
-export function aplicarEstilo(el, pers = {}) {
-  const e = estiloPorId(pers.estilo);
+// marcar = false: só as variáveis (cores/fontes), sem data-estilo (usado na tela de abrir)
+export function aplicarEstilo(el, pers = {}, { marcar = true } = {}) {
+  const e = { ...estiloPorId(pers.estilo) };
   const fundo = pers.cores?.fundo || e.cores.fundo;
   const destaque = pers.cores?.destaque || e.cores.destaque;
   // texto: se o cliente mudou o fundo, escolhe claro/escuro pelo contraste
   const texto = pers.cores?.fundo ? (luz(fundo) > .5 ? '#1c1424' : '#f7f4fb') : e.cores.texto;
-  const fonteT = FONTES[pers.fonte] || FONTES[e.titulo];
-  el.dataset.estilo = e.id;
+  const chaveFonte = FONTES[pers.fonte] ? pers.fonte : e.titulo, fonteT = FONTES[chaveFonte];
+  if (marcar) { el.dataset.estilo = e.id; el.dataset.fonte = chaveFonte; }
+  el.classList.toggle('f-cursiva', FONTES_CURSIVAS.has(chaveFonte));
   const v = {
     '--fundo': fundo, '--texto': texto, '--destaque': destaque,
     '--texto-2': mistura(texto, fundo, .35), '--linha': mistura(texto, fundo, .82),
     '--cartao': luz(fundo) > .5 ? mistura(fundo, '#ffffff', .65) : mistura(fundo, '#ffffff', .07),
-    '--sobre-destaque': textoSobre(destaque),
+    '--sobre-destaque': textoSobre(destaque, texto),
     '--destaque-suave': mistura(destaque, fundo, .82),
-    '--f-titulo': fonteT.css, '--f-corpo': `'${e.corpo}', system-ui, sans-serif`,
+    '--f-titulo': fonteT.css, '--f-titulo-peso': String(fonteT.peso), '--f-corpo': `'${e.corpo}', system-ui, sans-serif`,
   };
   for (const [k, val] of Object.entries(v)) el.style.setProperty(k, val);
   carregarFontes([fonteT.google, CORPO_GOOGLE[e.corpo]]);
+  // promessa que resolve quando a fonte do título chegou (ou depois de 1,6 s, para não travar)
+  e.fontePronta = esperarFonte(`${fonteT.peso} 40px ${fonteT.css}`);
   return e;
+}
+
+export function esperarFonte(desc, limite = 1600) {
+  if (!document.fonts?.load) return Promise.resolve();
+  return Promise.race([document.fonts.load(desc).catch(() => {}), new Promise(ok => setTimeout(ok, limite))]);
 }
 
 const carregadas = new Set();
@@ -92,6 +110,9 @@ export function carregarFontes(lista) {
   const novas = lista.filter(f => f && !carregadas.has(f));
   if (!novas.length) return;
   novas.forEach(f => carregadas.add(f));
+  if (!document.querySelector('link[data-pre-fontes]')) {
+    for (const u of ['https://fonts.googleapis.com', 'https://fonts.gstatic.com']) { const p = document.createElement('link'); p.rel = 'preconnect'; p.href = u; if (u.includes('gstatic')) p.crossOrigin = ''; p.dataset.preFontes = ''; document.head.append(p); }
+  }
   const l = document.createElement('link'); l.rel = 'stylesheet';
   l.href = `https://fonts.googleapis.com/css2?${novas.map(f => `family=${f}`).join('&')}&display=swap`;
   document.head.append(l);
