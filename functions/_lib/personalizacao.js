@@ -2,13 +2,27 @@
 export const ESTILOS = ['classico', 'princesa', 'jardim', 'minimal', 'neon', 'ingresso', 'esportivo', 'hq', 'aquarela', 'rustico',
   'linho', 'mono', 'areia', 'salvia', 'sereno', 'rose', 'grafite', 'oliva', 'lavanda', 'noite',
   'cas-salvia', 'cas-bordo', 'cas-rose', 'cas-marfim', 'cas-marinho'];
-export const FONTES = ['', 'cormorant', 'playfair', 'dancing', 'bebas', 'bangers', 'unbounded', 'fredoka', 'amatic', 'pacifico', 'montserrat', 'greatvibes', 'pinyon', 'italiana'];
+export const FONTES = ['', 'cormorant', 'playfair', 'dancing', 'bebas', 'bangers', 'unbounded', 'fredoka', 'amatic', 'pacifico', 'montserrat', 'greatvibes', 'pinyon', 'italiana',
+  'bodoni', 'cinzel', 'parisienne', 'lilita', 'abril'];
 
 const cor = (v) => (/^#[0-9a-f]{6}$/i.test(String(v || '')) ? String(v).toLowerCase() : '');
 const txt = (v, max) => String(v ?? '').trim().slice(0, max);
 const sim = (v, padrao = false) => (v === undefined ? padrao : !!v);
 const data = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? v : '');
 const hora = (v) => (/^\d{2}:\d{2}$/.test(String(v || '')) ? v : '');
+// link do local no mapa: só Google Maps, Waze ou Apple Maps (aceita o texto copiado do Maps e pega o link)
+const HOSTS_MAPA = /^(maps\.app\.goo\.gl|goo\.gl|g\.co|maps\.google\.[a-z.]+|(www\.)?google\.[a-z.]+|(www\.)?waze\.com|ul\.waze\.com|maps\.apple\.com)$/i;
+const mapa = (v) => {
+  const achado = String(v || '').match(/https?:\/\/[^\s<>"']+/i);
+  if (!achado) return '';
+  try {
+    const u = new URL(achado[0]);
+    if (!HOSTS_MAPA.test(u.hostname)) return '';
+    if (/(^|\.)google\./i.test(u.hostname) && !/^maps\./i.test(u.hostname) && !u.pathname.startsWith('/maps')) return '';
+    if (u.hostname === 'goo.gl' && !u.pathname.startsWith('/maps')) return '';
+    return u.href.slice(0, 500);
+  } catch { return ''; }
+};
 const url = (v) => (/^https?:\/\/\S+$/i.test(String(v || '').trim()) ? String(v).trim().slice(0, 300) : '');
 
 export function limparPersonalizacao(p = {}) {
@@ -21,10 +35,11 @@ export function limparPersonalizacao(p = {}) {
     fonte: FONTES.includes(p.fonte) ? p.fonte : '',
     casal: { nome1: txt(casal.nome1, 40), nome2: txt(casal.nome2, 40), iniciais: txt(casal.iniciais, 7) },
     encerramento: txt(p.encerramento, 200),
+    mapaLink: mapa(p.mapaLink),
     blocos: {
       contagem: sim(b.contagem, true),
       convite: { texto: txt(conv.texto, 600), versiculo: txt(conv.versiculo, 300) },
-      recepcao: { ativo: sim(rec.ativo), local: txt(rec.local, 120), endereco: txt(rec.endereco, 200), hora: hora(rec.hora) },
+      recepcao: { ativo: sim(rec.ativo), local: txt(rec.local, 120), endereco: txt(rec.endereco, 200), hora: hora(rec.hora), mapaLink: mapa(rec.mapaLink) },
       historia: { ativo: sim(hist.ativo), texto: txt(hist.texto, 1200) },
       mapa: sim(b.mapa, true),
       programacao: {

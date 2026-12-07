@@ -128,7 +128,7 @@ export function personalizacaoPadrao(categoria) {
     blocos: {
       contagem: true, mapa: true,
       convite: { texto: '', versiculo: '' },
-      recepcao: { ativo: false, local: '', endereco: '', hora: '' },
+      recepcao: { ativo: false, local: '', endereco: '', hora: '', mapaLink: '' },
       historia: { ativo: false, texto: '' },
       programacao: { ativo: false, itens: [{ hora: '', texto: '' }] },
       traje: { ativo: false, texto: '', cores: [], evitar: [] },

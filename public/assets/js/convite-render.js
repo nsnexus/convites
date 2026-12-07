@@ -1,6 +1,7 @@
 // Monta a parte do convite que vem depois do vídeo, a partir dos dados + personalização.
 // Usado no convite de verdade (/c/...) e na prévia ao vivo do editor.
-import { aplicarEstilo, personalizacaoPadrao } from './estilos.js?v=8aa7c758';
+import { urlMapa } from './mapa.js?v=e16505d4';
+import { aplicarEstilo, personalizacaoPadrao } from './estilos.js?v=3a93bdc8';
 
 const h = (tag, props = {}, ...filhos) => {
   const e = document.createElement(tag);
@@ -120,7 +121,7 @@ export function renderizarConvite(raiz, c, { modo = 'real', aoConfirmar, animar:
       c.hora ? h('div', { class: 'cv-ev-linha' }, svg(ICONE.hora), h('div', {}, h('strong', { text: c.hora.replace(':', 'h') }), h('span', { text: 'Horário' }))) : null,
       h('div', { class: 'cv-ev-linha' }, svg(ICONE.local), h('div', {}, h('strong', { text: c.local || 'Local da festa' }), c.endereco ? h('span', { text: c.endereco }) : null))));
   const bts = h('div', { class: 'cv-bts' });
-  if (b.mapa && c.endereco) bts.append(h('a', { class: 'cv-bt', target: '_blank', rel: 'noopener', href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.local}, ${c.endereco}`)}` }, svg(ICONE.mapa), 'Como chegar'));
+  if (b.mapa && c.endereco) bts.append(h('a', { class: 'cv-bt', target: '_blank', rel: 'noopener', href: urlMapa(c.local, c.endereco, p.mapaLink) }, svg(ICONE.mapa), 'Como chegar'));
   bts.append(h('button', { class: 'cv-bt cv-bt-linha', type: 'button', onclick: () => baixarAgenda(c, dt) }, svg(ICONE.agenda), 'Salvar na agenda'));
   dentro.append(secao('Anote na agenda', 'Quando e onde', h('div', { class: 'cv-info' }, evento), bts));
 

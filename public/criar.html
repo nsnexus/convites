@@ -12,6 +12,10 @@
 .lado{position:sticky;top:84px}
 .fone{width:min(340px,84vw);aspect-ratio:9/18.5;margin:0 auto;border-radius:42px;background:var(--tinta);padding:10px;box-shadow:0 40px 80px -30px rgba(38,18,46,.55)}
 .fone iframe{width:100%;height:100%;border:0;border-radius:32px;background:#1a0d20;display:block}
+.aviso-campo{color:#a8430c!important;font-weight:600}
+.opcional{font-weight:400;color:var(--tinta-2)}
+.testar-mapa{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-weight:700;font-size:.9rem;color:var(--festa)}
+.testar-mapa[hidden]{display:none}
 .fone-rot{text-align:center;font-size:.82rem;color:var(--tinta-2);margin-top:14px;letter-spacing:.02em}
 .ir{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}
 .ir button{display:inline-flex;align-items:center;gap:.45em;font:600 .86rem var(--corpo);border:0;background:var(--lilas);color:var(--tinta);border-radius:999px;padding:.6em 1.05em;cursor:pointer;transition:background .15s}
@@ -207,7 +211,12 @@ body:not(.modo-casamento) .so-casamento,body.modo-casamento .so-festa{display:no
         <div class="campo"><label for="hora" id="rotHora">Horário</label><input type="time" id="hora" name="hora" required></div>
       </div>
       <div class="campo"><label for="local" id="rotLocal">Nome do local</label><input id="local" name="local" placeholder="Ex.: Espaço Jardim das Flores" required></div>
-      <div class="campo"><label for="endereco" id="rotEndereco">Endereço</label><input id="endereco" name="endereco" placeholder="Rua, número, bairro, cidade" required></div>
+      <div class="campo"><label for="endereco" id="rotEndereco">Endereço</label><input id="endereco" name="endereco" placeholder="Rua, número, bairro, cidade - UF" required aria-describedby="enderecoAviso">
+        <span class="ajuda aviso-campo" id="enderecoAviso" hidden>Coloque bairro e cidade (ex.: Rua das Flores, 120, Centro, Belo Horizonte - MG) para o mapa achar o lugar certo.</span></div>
+      <div class="campo"><label for="mapaLink">Link do local no Google Maps <small class="opcional">(opcional, mas recomendado)</small></label><input id="mapaLink" inputmode="url" autocomplete="off" placeholder="Cole aqui o link do Google Maps" aria-describedby="mapaAjuda mapaAviso">
+        <span class="ajuda" id="mapaAjuda">No Google Maps, abra o local, toque em <b>Compartilhar</b> e cole o link aqui. Assim o botão "Como chegar" leva ao ponto exato.</span>
+        <span class="ajuda aviso-campo" id="mapaAviso" hidden></span>
+        <a class="testar-mapa" id="testarMapa" href="#" target="_blank" rel="noopener" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Testar no mapa: veja onde o convidado vai parar</a></div>
       <div class="campo"><label for="recado" id="rotRecado">Mensagem de abertura</label><textarea id="recado" name="recado" maxlength="400" placeholder="Ex.: Venha celebrar comigo esse dia tão especial!"></textarea></div>
       <div class="campo so-casamento"><label for="versiculo">Versículo ou frase (opcional)</label><input id="versiculo" maxlength="300" placeholder="Ex.: O amor é paciente, o amor é bondoso. 1 Coríntios 13:4"></div>
       <div class="campo so-casamento"><label for="encerramento">Frase do final (opcional)</label><input id="encerramento" maxlength="200" placeholder="Ex.: Esperamos você para celebrar conosco"></div>
@@ -235,7 +244,8 @@ body:not(.modo-casamento) .so-casamento,body.modo-casamento .so-festa{display:no
         <div class="bloco-op"><label><input type="checkbox" class="liga" data-bloco="mapa"><div><strong>Botão "Como chegar"</strong><span>Abre o endereço no mapa do celular.</span></div></label></div>
         <div class="bloco-op so-casamento"><label><input type="checkbox" class="liga" data-bloco="recepcao.ativo"><div><strong>Recepção em outro local</strong><span>Quando a festa não é no mesmo lugar da cerimônia.</span></div></label>
           <div class="campos"><div class="campo"><label for="recLocal">Local da recepção</label><input id="recLocal" maxlength="120"></div>
-            <div class="campo"><label for="recEnd">Endereço da recepção</label><input id="recEnd" maxlength="200"></div>
+            <div class="campo"><label for="recEnd">Endereço da recepção</label><input id="recEnd" maxlength="200" placeholder="Rua, número, bairro, cidade - UF"></div>
+            <div class="campo"><label for="recMapa">Link da recepção no Google Maps <small class="opcional">(opcional)</small></label><input id="recMapa" inputmode="url" autocomplete="off" placeholder="Cole aqui o link do Google Maps"></div>
             <div class="campo"><label for="recHora">Horário da recepção</label><input id="recHora" type="time"></div></div></div>
         <div class="bloco-op so-casamento"><label><input type="checkbox" class="liga" data-bloco="historia.ativo"><div><strong>Nossa história</strong><span>Como vocês se conheceram, o pedido...</span></div></label>
           <div class="campos"><textarea id="histTexto" maxlength="1200" placeholder="Conte em poucas linhas a história de vocês."></textarea></div></div>
@@ -290,6 +300,6 @@ body:not(.modo-casamento) .so-casamento,body.modo-casamento .so-festa{display:no
   </form>
 </div>
 </main>
-<script type="module" src="/assets/js/criar.js?v=c57d1f59"></script>
+<script type="module" src="/assets/js/criar.js?v=0505293b"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 import { carregarModelos } from './compositor.js?v=528ded9f';
-import { ESTILOS, FONTES, estiloPorId, personalizacaoPadrao, carregarFontes, ehCasamento, estiloDoModelo } from './estilos.js?v=8aa7c758';
+import { linkMapaValido, urlMapa, enderecoTemCidade } from './mapa.js?v=e16505d4';
+import { ESTILOS, FONTES, estiloPorId, personalizacaoPadrao, carregarFontes, ehCasamento, estiloDoModelo } from './estilos.js?v=3a93bdc8';
 import { CONFIG, reais, ligarSuporte, ligarPrecos, carregarConfig } from './config.js?v=12104be8';
 
 const $ = id => document.getElementById(id);
@@ -253,6 +254,21 @@ if (existente) {
   if (ehCasamento(modelo) && existente.personalizacao?.blocos?.convite?.texto) set('recado', existente.personalizacao.blocos.convite.texto);
 }
 
+// mapa: link exato colado pelo cliente, aviso de endereço sem cidade e botão para testar
+function conferirMapa() {
+  const bruto = $('mapaLink').value.trim(), link = linkMapaValido(bruto), end = $('endereco').value.trim();
+  pers.mapaLink = link;
+  $('mapaAviso').textContent = bruto && !link ? 'Esse link não parece ser do Google Maps. No Maps, use o botão Compartilhar do local e copie o link.' : '';
+  $('mapaAviso').hidden = !(bruto && !link);
+  $('enderecoAviso').hidden = !end || !!link || enderecoTemCidade(end);
+  $('testarMapa').href = urlMapa($('local').value, end, link);
+  $('testarMapa').hidden = !end && !link;
+}
+$('mapaLink').value = pers.mapaLink || '';
+['mapaLink', 'endereco', 'local'].forEach(id => $(id).addEventListener('input', conferirMapa));
+$('mapaLink').addEventListener('input', atualizar);
+conferirMapa();
+
 // ---------- 3. estilo ----------
 carregarFontes(Object.values(FONTES).map(f => f.google));
 function pintarEstilos() {
@@ -354,6 +370,7 @@ pintarTraje(); pintarEvitar();
 const ligar = (id, get, set) => { $(id).value = get() ?? ''; $(id).addEventListener('input', () => { set($(id).value); atualizar(); }); };
 ligar('trajeTexto', () => pers.blocos.traje.texto, v => pers.blocos.traje.texto = v);
 ligar('presItens', () => pers.blocos.presentes.itens.join('\n'), v => pers.blocos.presentes.itens = v.split('\n').map(s => s.trim()).filter(Boolean));
+ligar('recMapa', () => pers.blocos.recepcao.mapaLink, v => pers.blocos.recepcao.mapaLink = linkMapaValido(v) || v.trim());
 ligar('presPix', () => pers.blocos.presentes.pix, v => pers.blocos.presentes.pix = v);
 ligar('presTam', () => pers.blocos.presentes.tamanhos, v => pers.blocos.presentes.tamanhos = v);
 ligar('rsvpLimite', () => pers.blocos.rsvp.limite, v => pers.blocos.rsvp.limite = Math.min(30, Math.max(1, parseInt(v, 10) || 1)));

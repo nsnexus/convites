@@ -1,6 +1,7 @@
 // Página do convite de casamento: seções que entram ao rolar, ornamentos com parallax,
 // programação com marcador que acompanha a rolagem e confirmação pelo selo "RSVP".
-import { aplicarEstilo } from './estilos.js?v=8aa7c758';
+import { urlMapa } from './mapa.js?v=e16505d4';
+import { aplicarEstilo } from './estilos.js?v=3a93bdc8';
 
 const h = (tag, props = {}, ...filhos) => {
   const e = document.createElement(tag);
@@ -72,15 +73,15 @@ export function renderizarCasamento(raiz, c, { modo = 'real', aoConfirmar, anima
   }
 
   // cerimônia e recepção
-  const card = (titulo, hora, local, end, atraso) => h('div', { class: 'cs-local rv papel', 'data-atraso': atraso },
+  const card = (titulo, hora, local, end, atraso, link) => h('div', { class: 'cs-local rv papel', 'data-atraso': atraso },
     h('h3', { text: titulo }), hora ? h('span', { class: 'hora', text: `às ${hm(hora)}` }) : null,
     h('strong', { text: local || 'Local' }), end ? h('span', { class: 'end', text: end }) : null,
-    h('div', { class: 'cs-bts' }, b.mapa !== false && end ? h('a', { class: 'cs-bt', target: '_blank', rel: 'noopener', href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${local}, ${end}`)}`, text: 'Como chegar' }) : null));
+    h('div', { class: 'cs-bts' }, b.mapa !== false && end ? h('a', { class: 'cs-bt', target: '_blank', rel: 'noopener', href: urlMapa(local, end, link), text: 'Como chegar' }) : null));
   const rec = b.recepcao || {};
   main.append(h('section', { class: 'cs-sec' }, h('div', { class: 'cs-div rv', 'aria-hidden': 'true', text: '❦' }),
     h('p', { class: 'cs-sub rv', text: capital(dt.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) }),
     h('h2', { class: 'cs-tit rv', text: rec.ativo ? 'Cerimônia e recepção' : 'Cerimônia' }),
-    h('div', { class: 'cs-locais' }, card('Cerimônia', c.hora, c.local, c.endereco, 1), rec.ativo ? card('Recepção', rec.hora, rec.local, rec.endereco, 2) : null),
+    h('div', { class: 'cs-locais' }, card('Cerimônia', c.hora, c.local, c.endereco, 1, p.mapaLink), rec.ativo ? card('Recepção', rec.hora, rec.local, rec.endereco, 2, rec.mapaLink) : null),
     h('div', { class: 'cs-bts rv' }, h('button', { class: 'cs-bt cheio', type: 'button', text: 'Salvar na agenda', onclick: () => agenda(c, dt, n1, n2) }))));
 
   // programação

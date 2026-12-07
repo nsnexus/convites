@@ -38,6 +38,7 @@
 .cv-foto.m-polaroid{--fr:2px;width:min(58vw,240px);transform:rotate(-3deg)}
 .cv-foto.m-polaroid .cv-foto-in{background:#fff;padding:10px 10px 40px;aspect-ratio:auto;box-shadow:0 22px 40px -20px rgba(0,0,0,.45)}
 .cv-foto.m-polaroid img{aspect-ratio:4/5;height:auto}
+.cv-foto.m-polaroid.vazia .cv-foto-in{aspect-ratio:4/5}
 .cv-foto.m-polaroid::before{inset:auto;left:50%;top:-12px;width:90px;height:26px;translate:-50% 0;rotate:4deg;border:0;border-radius:2px;background:color-mix(in srgb,var(--destaque) 35%,#fff);opacity:.85;z-index:2}
 .cv-foto.m-gota{--fr:58% 42% 52% 48% / 52% 56% 44% 48%}
 .cv-foto.m-gota .cv-foto-in,.cv-foto.m-gota::before{animation:cvGota 14s ease-in-out infinite}

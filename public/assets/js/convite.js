@@ -1,7 +1,7 @@
 import { Compositor, carregarModelos, fotoExemplo } from './compositor.js?v=528ded9f';
-import { renderizarConvite, tituloDe } from './convite-render.js?v=78e87856';
-import { renderizarCasamento, iniciaisCasal, nomesCasal } from './casamento-render.js?v=d0905936';
-import { ehCasamento, aplicarEstilo } from './estilos.js?v=8aa7c758';
+import { renderizarConvite, tituloDe } from './convite-render.js?v=72b4a0fd';
+import { renderizarCasamento, iniciaisCasal, nomesCasal } from './casamento-render.js?v=c5c2939d';
+import { ehCasamento, aplicarEstilo } from './estilos.js?v=3a93bdc8';
 import { CONFIG, reais } from './config.js?v=12104be8';
 
 const $ = id => document.getElementById(id);
