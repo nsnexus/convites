@@ -1,0 +1,72 @@
+.landing{--papel:#faf8ff;--tinta:#19152f;--tinta-2:#595371;--linha:#ddd6ef;--festa:#6341a3;--festa-esc:#462779;--lilas:#efeafa;--ouro:#f9d59c}
+.landing .topo,.landing .hero{background:#100f24;color:#fffaf0;border-color:#ffffff1c}
+.landing .topo nav a:not(.bt){color:#e5def3}
+.landing .topo a.marca:before{filter:grayscale(1) sepia(1) brightness(2.4)}
+.landing .marca b,.hero .rubrica{color:var(--ouro)}
+.landing :is(.hero,.topo) .bt-festa{background:linear-gradient(115deg,#fff0c7,#ecb978);color:#271935;box-shadow:0 6px 28px #efbe7820}
+.landing :is(.hero,.topo) .bt-festa:hover{transform:translateY(-4px);box-shadow:0 6px 32px #efbe7845}
+.landing .hero{position:relative;isolation:isolate;padding:40px 0 44px}
+.hero .cont{position:relative}
+.hero .rubrica:before{display:none}
+.rubrica span{font-size:20px}
+.landing .hero h1{font-size:clamp(54px,6.3vw,91px);line-height:.99;letter-spacing:-.045em}
+.hero h1 em{color:var(--ouro);background:linear-gradient(105deg,#efba83 15%,#fff0bd 42%,#fffbe5 50%,#eeb376 75%);background-size:200%;background-clip:text;-webkit-text-fill-color:transparent;animation:ouro 6s ease infinite alternate;padding-right:.1em}
+.hero .sub,.hero .nota{color:#d6cfe4}
+.hero .nota b{color:white}
+.ceu,.poeira,.ondas,.mapa-celeste,.mapa-celeste i,.flutuante{position:absolute;inset:0;pointer-events:none}
+.ceu{z-index:-1;background:radial-gradient(ellipse at 80% 54%,#35265a,transparent 48%),radial-gradient(ellipse at 4% 100%,#2c1f50,transparent 44%)}
+.ondas{width:100%;height:100%;fill:none;stroke:url(#fio);stroke-width:.7;opacity:.38;animation:mare 8s ease-in-out infinite alternate;transform-origin:right}
+.poeira i{position:absolute;width:2px;height:2px;background:#fff4ce;box-shadow:0 0 6px #ffe0a8;border-radius:50%;animation:brilha 4s ease-in-out infinite alternate}
+.poeira i:nth-child(9n){width:4px;height:4px}
+.poeira i:nth-child(13n){width:13px;height:13px;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%)}
+.orbita{position:relative;aspect-ratio:1.13;max-width:540px;margin:auto;touch-action:pan-y}
+.orbita:before{content:"";position:absolute;inset:8%;background:var(--halo,#594498);border-radius:50%;filter:blur(58px);opacity:.76;transition:background 1s;pointer-events:none}
+.mapa-celeste{margin:auto;width:84%;aspect-ratio:1;animation:giro 90s linear infinite}
+.mapa-celeste i{border:1px solid #ffe1a456;border-radius:50%}
+.mapa-celeste i:nth-child(2){inset:3%;border:1px dashed #ffe4b057}
+.mapa-celeste i:nth-child(3){inset:11% -13%;transform:rotate(-32deg)}
+.mapa-celeste i:nth-child(4){inset:19% -11%;transform:rotate(38deg)}
+.mapa-celeste i:before,.mapa-celeste i:after{position:absolute;content:"✦";color:#ffdda4;text-shadow:0 0 12px #faba61;line-height:1;left:0;top:50%;transform:translate(-50%,-50%);font-size:26px}
+.mapa-celeste i:after{left:100%;font-size:17px}
+.flutuante{display:grid;place-items:center;perspective:1000px;animation:voo 5.5s ease-in-out infinite alternate}
+.orbita #centro{position:relative;padding:0;height:auto;width:45%;aspect-ratio:9/16;pointer-events:auto;cursor:pointer;overflow:hidden;border-radius:12px;border:1px solid #eac37e;background:#100e28;box-shadow:0 32px 48px -10px #050310bb,0 0 0 4px #362945,0 0 0 5px #ffe2a35e;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s ease-out}
+.orbita img{width:100%;height:100%;object-fit:cover}
+.orbita #centro:after{content:"";position:absolute;inset:-30%;background:linear-gradient(108deg,transparent 42%,#fff9ce37 50%,transparent 58%);transform:translateX(-80%);animation:reflexo 7s infinite}
+.orbita #centro .monograma{display:block;inset:50% auto auto 50%;transform:translate(-50%,-50%);background:none;box-shadow:none;font:italic clamp(13px,1.5vw,22px) Editorial,serif;color:#6d512b;white-space:nowrap;padding:0;width:auto;height:auto}
+#centro .monograma:before{display:none}
+#centro .play{background:#fff2d5;color:#271731;box-shadow:0 0 0 7px #fff6ce27;width:42px;height:42px;bottom:10%}
+#centro .play:before{border-left-color:currentColor}
+.folhear{margin-top:16px;gap:12px}
+.folhear button,#movimento{border:1px solid #ffe4b459;background:#16142c;color:#ffe4b4;cursor:pointer;border-radius:50%;width:42px;height:42px}
+.folhear button:hover,#movimento:hover{color:#221937;background:var(--ouro)}
+#movimento{position:absolute;right:16px;bottom:16px;font-size:13px;width:35px;height:35px}
+.landing .galeria{background:#faf8ff}
+.galeria-card{transition:transform .35s}
+.galeria-card:hover{transform:translateY(-6px)}
+.galeria-card:hover .galeria-media{box-shadow:0 13px 30px -12px #301b6b66}
+#amostra[open],.galeria-card,.hero-texto>*{animation:aparece .66s cubic-bezier(.18,.72,.23,1) backwards}
+.hero-texto .sub{animation-delay:.13s}
+.hero-texto .acoes{animation-delay:.22s}
+.hero-texto .nota{animation-delay:.28s}
+.hero.parado *,.hero.parado :after{animation:none!important;transition:none!important}
+.hero.parado #centro{transform:none}
+@keyframes aparece{from{opacity:0;transform:translateY(18px)}}
+@keyframes mare{to{transform:scaleY(1.25) translateY(-5%)}}
+@keyframes brilho{to{opacity:.2}}
+@keyframes brilha{from{opacity:.16}to{opacity:.93}}
+@keyframes ouro{to{background-position:100% 50%}}
+@keyframes giro{to{transform:rotate(360deg)}}
+@keyframes voo{from{transform:translateY(-7px) rotate(-4deg)}to{transform:translateY(8px) rotate(3deg)}}
+@keyframes reflexo{50%{transform:translateX(-80%)}85%,100%{transform:translateX(80%)}}
+@media(max-width:860px){
+.landing .hero{padding:29px 0 20px}
+.landing .hero h1{font-size:clamp(43px,11.5vw,69px)}
+.hero .sub{max-width:370px;font-size:15px}
+.landing .hero .cont{gap:16px}
+.orbita{max-width:360px}
+.orbita #centro .monograma{font-size:13px}
+.ondas{height:60%;top:40%}
+.folhear{margin-top:8px}
+#movimento{right:7px;bottom:23px}
+#centro .play{width:31px;height:31px}
+}

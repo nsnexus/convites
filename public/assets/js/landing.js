@@ -8,21 +8,78 @@ ligarPrecos();
 const cats = new Map(dados.categorias.map(c => [c.id, c.nome]));
 const preco = m => reais(m.tipo === 'selo' || m.categoria === 'casamento' ? CONFIG.precoCasamento : CONFIG.precoConvite);
 const caminho = m => '/criar?modelo=' + encodeURIComponent(m.id);
-const destaque = ['au29pc7z','h8z8lu2m','atelie10','c9803844','atelie19','atelie05','q6xr00ep']
+const destaque = ['h8z8lu2m','c9803844','atelie05','atelie19','q6xr00ep','atelie11','au29pc7z']
   .map(id => dados.modelos.find(m => m.id === id)).filter(Boolean);
 if (destaque.length < 3) destaque.splice(0, destaque.length, ...dados.modelos.slice(0, 6));
 let pos = 0;
-function folhear(passo) {
-  pos = (pos + passo + destaque.length) % destaque.length;
-  ['esquerda','centro','direita'].forEach((id,i) => {
-    const m = destaque[(pos + i - 1 + destaque.length) % destaque.length];
-    $(id).querySelector('img').src = m.poster;
-    $(id).querySelector('img').alt = m.nome;
-  });
-  $('legenda').textContent = destaque[pos].nome;
+const hero = document.querySelector('.hero');
+const palco = document.querySelector('.orbita');
+const carta = $('centro');
+const movimento = matchMedia('(prefers-reduced-motion: reduce)');
+let pausado = movimento.matches;
+function animacao() {
+  hero.classList.toggle('parado', pausado);
+  const nome = pausado ? 'Ativar animações' : 'Pausar animações';
+  $('movimento').title = nome;
+  $('movimento').setAttribute('aria-label', nome);
+  $('movimento').textContent = pausado ? '▷' : 'Ⅱ';
 }
-$('esquerda').onclick = $('voltar').onclick = () => folhear(-1);
-$('direita').onclick = $('avancar').onclick = () => folhear(1);
+$('movimento').onclick = () => { pausado = !pausado; animacao(); };
+movimento.onchange = () => { pausado = movimento.matches; animacao(); };
+animacao();
+const ondas = hero.querySelector('.ondas');
+for (let j=0;j<38;j++) {
+  const path = document.createElementNS(ondas.namespaceURI, 'path');
+  path.setAttribute('d', 'M-30 '+(370+j*5)+' C380 '+(880-j*6)+' 755 '+(345+j*9)+' 1080 '+(447+j*3)+' S1380 '+(165+j*9)+' 1510 '+(165+j*4));
+  ondas.append(path);
+}
+const poeira = hero.querySelector('.poeira');
+for (let j=0;j<105;j++) {
+  const estrela = document.createElement('i');
+  estrela.style.cssText = 'left:'+((j*61.8)%100)+'%;top:'+((j*j*1.741)%99)+'%;animation-delay:-'+(j*.42)+'s';
+  poeira.append(estrela);
+}
+hero.onpointermove = e => {
+  if (pausado || e.pointerType !== 'mouse') return;
+  const r = palco.getBoundingClientRect();
+  const angulo = v => Math.max(-1,Math.min(1,v))*12+'deg';
+  palco.style.setProperty('--ry',angulo((e.clientX-r.left)/r.width*2-1));
+  palco.style.setProperty('--rx',angulo(1-(e.clientY-r.top)/r.height*2));
+};
+hero.onpointerleave = () => { palco.style.removeProperty('--ry'); palco.style.removeProperty('--rx'); };
+let toque;
+palco.addEventListener('touchstart',e => { toque=e.touches[0]; },{passive:true});
+palco.addEventListener('touchend',e => {
+  if (!toque) return;
+  const x=e.changedTouches[0].clientX-toque.clientX;
+  if (Math.abs(x)>55 && Math.abs(x)>Math.abs(e.changedTouches[0].clientY-toque.clientY)) folhear(x<0?1:-1);
+  toque=null;
+},{passive:true});
+let troca;
+function folhear(passo) {
+  if (!destaque.length) return;
+  pos = (pos + passo + destaque.length) % destaque.length;
+  const m = destaque[pos];
+  const img = carta.querySelector('img');
+  img.src = m.poster;
+  img.alt = m.nome;
+  carta.querySelector('.monograma').hidden = m.id !== 'h8z8lu2m';
+  $('legenda').textContent = m.nome;
+  hero.style.setProperty('--halo', ['#594498','#93476d','#953555','#286691','#487a6e','#755698','#995e4b'][pos]);
+  troca?.cancel();
+  if (passo && !pausado) {
+    troca = carta.animate([
+      {transform:'rotateY('+passo*84+'deg) scale(.74)',opacity:.15},
+      {transform:'rotateY('+passo*-9+'deg) scale(1.04)',opacity:1,offset:.68},
+      {transform:'rotateY(0) scale(1)'}
+    ], {duration:720,easing:'cubic-bezier(.2,.7,.25,1)'});
+  }
+}
+$('voltar').onclick = () => folhear(-1);
+$('avancar').onclick = () => folhear(1);
+palco.parentElement.onkeydown = e => {
+  if (e.key==='ArrowLeft' || e.key==='ArrowRight') folhear(e.key==='ArrowLeft'?-1:1);
+};
 $('centro').onclick = () => abrir(destaque[pos]);
 if (destaque.length) folhear(0);
 else document.querySelector('.mostruario').hidden = true;

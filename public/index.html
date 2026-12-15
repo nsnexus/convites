@@ -13,6 +13,7 @@
 <link rel="preload" href="/assets/fonts/Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=3582655d">
 <link rel="stylesheet" href="/assets/css/landing.css?v=2243a75c">
+<link rel="stylesheet" href="/assets/css/noite.css?v=4890fc72">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="landing">
@@ -32,26 +33,37 @@
 
 <main>
 <section class="hero">
+  <div class="ceu" aria-hidden="true"><div class="poeira"></div><svg class="ondas" viewBox="0 0 1440 640" preserveAspectRatio="none">
+    <defs><linearGradient id="fio"><stop stop-color="#d4b0ff"/><stop offset=".34" stop-color="#b991ff" stop-opacity=".1"/><stop offset=".74" stop-color="#f5bf79"/><stop offset="1" stop-color="#ffe8b2"/></linearGradient></defs>
+  </svg></div>
   <div class="cont">
     <div class="hero-texto">
-      <p class="rubrica">Convites digitais em vídeo</p>
-      <h1>Sua festa começa<br><em>no convite.</em></h1>
-      <p class="sub">Personalize com sua foto ou as iniciais do casal. Envie pelo WhatsApp e acompanhe as confirmações em um só lugar.</p>
+      <p class="rubrica"><span aria-hidden="true">✦</span>Convites digitais em vídeo</p>
+      <h1>Antes da festa,<br><em>o encanto.</em></h1>
+      <p class="sub">Crie um convite animado com sua foto ou suas iniciais. Envie pelo WhatsApp e acompanhe cada confirmação.</p>
       <div class="acoes">
-        <a class="bt bt-festa" href="#modelos">Escolher modelo <span aria-hidden="true">↓</span></a>
+        <a class="bt bt-festa" href="#modelos">Explorar modelos <span aria-hidden="true">↓</span></a>
         <a class="assistir" href="#ver-convite"><span aria-hidden="true">▷</span> Ver exemplo</a>
       </div>
       <p class="nota">A partir de <b data-preco="convite">R$ 39,90</b> · Pagamento único</p>
     </div>
     <div class="mostruario">
-      <div class="leque">
-        <button type="button" id="esquerda" aria-label="Modelo anterior"><img src="/modelos/q6xr00ep.jpg" alt=""></button>
-        <button type="button" id="direita" aria-label="Próximo modelo"><img src="/modelos/h8z8lu2m.jpg" alt=""></button>
-        <button type="button" id="centro" aria-label="Ver abertura em destaque"><img fetchpriority="high" src="/modelos/au29pc7z.jpg" alt="Rosas e cisnes"><span aria-hidden="true"></span></button>
+      <div class="orbita">
+        <div class="mapa-celeste" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </div>
+        <div class="flutuante">
+          <button type="button" id="centro" aria-label="Assistir à abertura">
+            <img fetchpriority="high" src="/modelos/h8z8lu2m.jpg" alt="Noite estrelada">
+            <span class="monograma" aria-hidden="true">A &amp; L</span>
+            <span class="play" aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
-      <div class="folhear"><button id="voltar" aria-label="Anterior">←</button><span id="legenda" aria-live="polite">Rosas e cisnes</span><button id="avancar" aria-label="Próximo">→</button></div>
+      <div class="folhear"><button id="voltar" aria-label="Anterior">←</button><span id="legenda" aria-live="polite">Noite estrelada</span><button id="avancar" aria-label="Próximo">→</button></div>
     </div>
   </div>
+  <button id="movimento" type="button" aria-label="Pausar animações" title="Pausar animações">Ⅱ</button>
 </section>
 <dialog id="amostra" aria-labelledby="amostraNome">
   <button class="fechar" aria-label="Fechar prévia">×</button>
@@ -196,6 +208,6 @@
 })();
 </script>
 <script type="module" src="/assets/js/config.js?v=12104be8"></script>
-<script type="module" src="/assets/js/landing.js?v=b58469ac"></script>
+<script type="module" src="/assets/js/landing.js?v=8f0685af"></script>
 </body>
 </html>
