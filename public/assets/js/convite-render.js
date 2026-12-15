@@ -123,6 +123,7 @@ export function renderizarConvite(raiz, c, { modo = 'real', aoConfirmar, animar:
   const bts = h('div', { class: 'cv-bts' });
   if (b.mapa && c.endereco) bts.append(h('a', { class: 'cv-bt', target: '_blank', rel: 'noopener', href: urlMapa(c.local, c.endereco, p.mapaLink) }, svg(ICONE.mapa), 'Como chegar'));
   bts.append(h('button', { class: 'cv-bt cv-bt-linha', type: 'button', onclick: () => baixarAgenda(c, dt) }, svg(ICONE.agenda), 'Salvar na agenda'));
+  if (b.rsvp.ativo) bts.append(h('button', { type: 'button', class: 'cv-bt', text: 'Confirmar presença', onclick: () => main.querySelector('#presenca')?.scrollIntoView() }));
   dentro.append(secao('Anote na agenda', 'Quando e onde', h('div', { class: 'cv-info' }, evento), bts));
 
   // programação

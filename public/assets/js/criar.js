@@ -108,7 +108,9 @@ function pintarGaleria() {
     const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = c.nome;
     b.setAttribute('aria-selected', String(catGaleria === c.id)); b.onclick = () => { catGaleria = c.id; pintarGaleria(); }; return b;
   }));
-  const lista = dados.modelos.filter(m => !catGaleria || m.categoria === catGaleria);
+  const normal = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const lista = dados.modelos.filter(m => (!catGaleria || m.categoria === catGaleria) && normal(m.nome).includes(normal($('escBusca').value)));
+  if (!lista.length) { $('escGrade').textContent = 'Nenhum resultado nesta categoria.'; return; }
   $('escGrade').replaceChildren(...lista.map(m => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'esc-item' + (m.id === modelo.id ? ' escolhido' : ''); b.dataset.id = m.id;
     b.setAttribute('aria-current', String(emFoco?.id === m.id)); b.setAttribute('aria-label', `Ver a abertura ${m.nome}`);
@@ -122,7 +124,9 @@ function pintarGaleria() {
 function fecharGaleria() { $('escolha').close(); }
 $('escolha').addEventListener('close', () => { const v = $('escVideo'); v.pause(); });
 $('escUsar').onclick = () => { if (!emFoco) return; $('modelo').value = emFoco.id; $('modelo').dispatchEvent(new Event('change')); fecharGaleria(); };
-$('trocarModelo').onclick = () => { catGaleria = modelo.categoria; pintarGaleria(); focar(modelo); $('escolha').showModal(); $('escGrade').scrollTop = 0; };
+$('escBusca').oninput = pintarGaleria;
+$('escBusca').onkeydown = e => { if (e.key === 'Enter') e.preventDefault(); };
+$('trocarModelo').onclick = () => { $('escBusca').value = ''; catGaleria = modelo.categoria; pintarGaleria(); focar(modelo); $('escolha').showModal(); $('escGrade').scrollTop = 0; };
 $('escFechar').onclick = fecharGaleria;
 $('escolha').addEventListener('click', e => { if (e.target === $('escolha')) fecharGaleria(); });
 mostrarModeloAtual();
@@ -130,6 +134,7 @@ function aplicarModo() {
   const cas = ehCasamento(modelo);
   if (cas !== (pers.estilo || '').startsWith('cas-')) { pers.estilo = estiloDoModelo(modelo); pers.cores = { destaque: '', fundo: '' }; pers.fonte = ''; }
   document.body.classList.toggle('modo-casamento', cas);
+  $('tit1').textContent = cas ? 'Abertura e iniciais' : 'Abertura e foto';
   $('tit2').textContent = cas ? 'O casal e a cerimônia' : 'A festa';
   $('rotHora').textContent = cas ? 'Horário da cerimônia' : 'Horário';
   $('rotLocal').textContent = cas ? 'Local da cerimônia' : 'Nome do local';
@@ -460,3 +465,17 @@ function mesclar(base, p) {
 }
 conectarPrevia();
 atualizar();
+
+const rotulos = ['Abertura','Evento','Estilo','Conteúdo','Música','Dados'];
+document.querySelectorAll('#form .etapa').forEach((secao,i) => {
+  if (secao.hidden) return;
+  const bt = document.createElement('button');
+  bt.type = 'button';
+  bt.textContent = rotulos[i];
+  bt.onclick = () => {
+    secao.tabIndex = -1;
+    secao.focus({preventScroll:true});
+    secao.scrollIntoView();
+  };
+  $('atalhos').append(bt);
+});

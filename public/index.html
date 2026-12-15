@@ -7,14 +7,12 @@
 <meta name="description" content="Crie um convite personalizado para aniversário, 15 anos ou casamento. Escolha o tema, confira a prévia e compartilhe pelo WhatsApp com confirmação de presença.">
 <meta property="og:title" content="Seu convite, do seu jeito | NS Convites">
 <meta property="og:description" content="Escolha um modelo, envie uma foto e receba o link do convite com confirmação de presença.">
-<meta property="og:image" content="/modelos/c9803844.jpg">
-<meta name="theme-color" content="#FBF8FF">
+<meta property="og:image" content="https://convites.nsnexus.com.br/modelos/au29pc7z.jpg">
+<meta name="theme-color" content="#fffaf4">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=61a87fd0">
-<link rel="stylesheet" href="/assets/css/landing.css?v=5cd86307">
+<link rel="preload" href="/assets/fonts/Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=3582655d">
+<link rel="stylesheet" href="/assets/css/landing.css?v=2243a75c">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="landing">
@@ -23,9 +21,9 @@
     <a class="marca" href="/">ns<b>.</b>convites</a>
     <nav>
       <a href="#modelos">Modelos</a>
-      <a href="#ver-convite">O convite</a>
+      <a href="#ver-convite">Demonstração</a>
       <a href="#como-funciona">Como funciona</a>
-      <a href="#precos">Preços</a>
+      <a href="#precos">Preços</a></nav><nav class="acesso">
       <a href="/conta">Meus convites</a>
       <a class="bt bt-festa" href="/criar">Criar convite</a>
     </nav>
@@ -34,53 +32,47 @@
 
 <main>
 <section class="hero">
-  <div class="hero-fundo" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="cont">
     <div class="hero-texto">
-      <p class="selo-topo rv"><span class="ponto"></span>Convite digital em vídeo para festas e casamentos</p>
-      <h1 class="rv-titulo" aria-label="Sua festa começa com um convite que dá vontade de abrir.">
-        <span class="lin"><span>Sua festa começa com um convite</span></span>
-        <span class="lin"><span>que dá <em class="destaque-serif">vontade de abrir.<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11c60-8 140-10 294-4"/></svg></em></span></span>
-      </h1>
-      <p class="sub rv" style="--d:.5s">Escolha o tema, coloque a sua foto e todos os detalhes da festa. Compartilhe pelo WhatsApp e acompanhe quem confirmou presença, tudo no mesmo lugar.</p>
-      <div class="acoes rv" style="--d:.65s">
-        <a class="bt bt-festa bt-brilho" href="/criar">Criar meu convite <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="bt bt-linha" href="#ver-convite">Ver um convite pronto</a>
+      <p class="rubrica">Convites digitais em vídeo</p>
+      <h1>Sua festa começa<br><em>no convite.</em></h1>
+      <p class="sub">Personalize com sua foto ou as iniciais do casal. Envie pelo WhatsApp e acompanhe as confirmações em um só lugar.</p>
+      <div class="acoes">
+        <a class="bt bt-festa" href="#modelos">Escolher modelo <span aria-hidden="true">↓</span></a>
+        <a class="assistir" href="#ver-convite"><span aria-hidden="true">▷</span> Ver exemplo</a>
       </div>
-      <ul class="hero-garantias rv" style="--d:.8s">
-        <li><strong data-preco="convite">R$ 39,90</strong> por convite</li>
-        <li>Abre no celular, sem baixar nada</li>
-        <li>Link na hora após o pagamento</li>
-      </ul>
+      <p class="nota">A partir de <b data-preco="convite">R$ 39,90</b> · Pagamento único</p>
     </div>
-    <div class="hero-palco rv" style="--d:.25s">
-      <div class="celular" id="heroCel">
-        <canvas id="heroCanvas" aria-label="Prévia do convite em vídeo"></canvas>
-        <video id="heroVid" class="vid-oculto" muted playsinline crossorigin="anonymous" preload="auto"></video>
+    <div class="mostruario">
+      <div class="leque">
+        <button type="button" id="esquerda" aria-label="Modelo anterior"><img src="/modelos/q6xr00ep.jpg" alt=""></button>
+        <button type="button" id="direita" aria-label="Próximo modelo"><img src="/modelos/h8z8lu2m.jpg" alt=""></button>
+        <button type="button" id="centro" aria-label="Ver abertura em destaque"><img fetchpriority="high" src="/modelos/au29pc7z.jpg" alt="Rosas e cisnes"><span aria-hidden="true"></span></button>
       </div>
-      <div class="flutua f1" aria-hidden="true"><span class="ico ok">✓</span><div><b>Presença confirmada</b><small>Marina + 2 pessoas</small></div></div>
-      <div class="flutua f2" aria-hidden="true"><span class="ico">📍</span><div><b>Como chegar</b><small>Abre no Maps</small></div></div>
-      <div class="flutua f3" aria-hidden="true"><span class="ico">⏳</span><div><b>Faltam 12 dias</b><small>Contagem no convite</small></div></div>
-      <div class="troca-modelo" id="heroTroca" aria-label="Trocar modelo da prévia"></div>
-      <div class="teste-foto">
-        <label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-          Testar com uma foto sua<input type="file" accept="image/*" id="fotoTeste" hidden></label>
-        <small>A foto fica só no seu aparelho. Nada é enviado.</small>
-      </div>
+      <div class="folhear"><button id="voltar" aria-label="Anterior">←</button><span id="legenda" aria-live="polite">Rosas e cisnes</span><button id="avancar" aria-label="Próximo">→</button></div>
     </div>
   </div>
 </section>
-
-<div class="faixa-temas" aria-hidden="true"><div class="faixa-trilho"><span>15 anos</span><i>✦</i><span>Aniversário</span><i>✦</i><span>Futebol</span><i>✦</i><span>Super-heróis</span><i>✦</i><span>Aventura</span><i>✦</i><span>Casamento</span><i>✦</i><span>Modelo exclusivo</span><i>✦</i><span>15 anos</span><i>✦</i><span>Aniversário</span><i>✦</i><span>Futebol</span><i>✦</i><span>Super-heróis</span><i>✦</i><span>Aventura</span><i>✦</i><span>Casamento</span><i>✦</i><span>Modelo exclusivo</span><i>✦</i></div></div>
-
+<dialog id="amostra" aria-labelledby="amostraNome">
+  <button class="fechar" aria-label="Fechar prévia">×</button>
+  <div class="filme"><canvas id="heroCanvas"></canvas><video id="heroVid" muted playsinline crossorigin="anonymous" preload="none" hidden></video></div>
+  <div class="escolher"><h2 id="amostraNome"></h2><p id="detalhe"></p>
+  <button id="repetir">Rever abertura</button>
+  <div id="teste"><button id="enviarFoto">Testar com minha foto</button><input type="file" accept="image/*" id="fotoTeste" hidden><small>A foto fica só neste aparelho durante o teste.</small></div>
+  <p role="status" id="erroFoto"></p>
+  <a id="usar" class="bt bt-festa">Personalizar convite</a></div>
+</dialog>
 <section class="secao galeria" id="modelos" aria-labelledby="tituloModelos">
   <div class="cont">
-    <div class="galeria-cab rv"><div><p class="sobre">Vitrine</p><h2 id="tituloModelos">Encontre o seu convite</h2><p>Filtre por categoria, veja a abertura e escolha o seu.</p></div>
-      <div class="galeria-setas"><button type="button" id="modelosAntes" aria-label="Ver modelos anteriores">←</button><button type="button" id="modelosDepois" aria-label="Ver próximos modelos">→</button></div>
+    <div class="galeria-cab">
+      <h2 id="tituloModelos">Escolha seu modelo</h2>
+      <input id="busca" type="search" placeholder="Buscar por tema ou nome" aria-label="Buscar por tema ou nome">
     </div>
-    <div class="galeria-filtros rv" id="filtrosModelos" role="group" aria-label="Filtrar modelos por categoria"></div>
+    <div class="galeria-filtros" id="filtrosModelos" role="group" aria-label="Filtrar modelos por categoria"></div>
     <p id="modelosResumo" class="galeria-resumo" aria-live="polite"></p>
-    <div class="galeria-trilho rv" id="galeriaModelos" role="region" aria-label="Galeria de modelos" tabindex="0"></div>
+    <div class="galeria-trilho" id="galeriaModelos" role="region" aria-label="Galeria de modelos" tabindex="0"></div>
+    <a class="pedido" data-zap="Olá! Quero um convite exclusivo." href="#precos" hidden>Quer outro tema? Peça um modelo exclusivo →</a>
+    <button id="mais" class="bt bt-linha">Ver mais modelos</button>
   </div>
 </section>
 
@@ -95,7 +87,7 @@
     <div>
       <p class="sobre rv">O convite pronto</p>
       <h2 class="rv">O que o convidado vê ao abrir</h2>
-      <p class="rv inclui-sub">Um link só, que abre no celular de qualquer pessoa. Este aqui do lado é um convite de verdade: experimente.</p>
+      <p class="rv inclui-sub">Um link só, que abre no celular de qualquer pessoa. Experimente a versão de demonstração.</p>
       <ul>
         <li class="rv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><div><strong>Vídeo de abertura com a foto</strong><span>O tema escolhido, terminando com a foto do aniversariante na moldura.</span></div></li>
         <li class="rv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg><div><strong>Página do convite animada</strong><span>Cores, fontes e estilo à sua escolha, com contagem regressiva.</span></div></li>
@@ -127,17 +119,17 @@
     <h2 class="rv" style="margin-bottom:40px">Simples, sem mensalidade</h2>
     <div class="precos">
       <div class="plano plano-principal rv">
-        <span class="etiqueta">Mais escolhido</span>
+        <span class="etiqueta">Convite digital</span>
         <h3>Convite com modelo pronto</h3>
         <div class="valor" data-preco="convite">R$ 39,90</div>
-        <p class="valor-sub">pagamento único por convite</p>
+        <p class="valor-sub">Aniversário, 15 anos e demais festas</p><p>Casamento · <b data-preco="casamento">R$ 59,90</b></p>
         <ul class="lista-ok">
           <li>Qualquer modelo da vitrine com a sua foto</li>
           <li>Estilo, cores e fontes à sua escolha</li>
           <li>Link do convite com confirmação de presença</li>
           <li>Painel com a lista de quem confirmou</li>
         </ul>
-        <a class="bt" href="/criar">Criar meu convite</a>
+        <a class="bt" href="#modelos">Criar meu convite</a>
       </div>
       <div class="plano rv" style="--d:.12s">
         <h3>Adicionais</h3>
@@ -157,7 +149,7 @@
       <details class="rv"><summary>Posso ver o convite antes de pagar?</summary><p>Pode. Enquanto você monta, a prévia mostra o convite do jeito que o convidado vai receber. Só depois do pagamento o link é liberado para compartilhar.</p></details>
       <details class="rv"><summary>Que tipo de foto funciona melhor?</summary><p>Foto vertical, com boa luz e o rosto bem visível. Você pode aproximar e mover a foto na hora de montar o convite.</p></details>
       <details class="rv"><summary>Como o convidado confirma presença?</summary><p>No próprio convite: ele digita o nome, diz se vai e quantas pessoas leva. Você acompanha tudo no seu painel.</p></details>
-      <details class="rv"><summary>Posso alterar data ou endereço depois?</summary><p>Pode. É só chamar no WhatsApp que a gente corrige, e o link continua o mesmo.</p></details>
+      <details class="rv"><summary>Posso alterar data ou endereço depois?</summary><p>Pode. Acesse Meus convites para corrigir os dados. O link continua o mesmo.</p></details>
       <details class="rv"><summary>O convidado precisa baixar alguma coisa?</summary><p>Não. O convite abre no navegador do celular, a partir do link enviado no WhatsApp.</p></details>
     </div>
   </div>
@@ -167,13 +159,13 @@
   <div class="cont rv">
     <h2>Pronto para <em class="destaque-serif">convidar</em>?</h2>
     <p>Monte o convite em poucos minutos e veja a prévia antes de pagar.</p>
-    <a class="bt bt-festa bt-brilho" href="/criar">Criar meu convite</a>
+    <a class="bt bt-festa bt-brilho" href="#modelos">Criar meu convite</a>
   </div>
 </section>
 </main>
 
 <div class="barra-cta" id="barraCta" aria-hidden="true">
-  <span><b data-preco="convite">R$ 39,90</b> por convite</span>
+  <span>A partir de <b data-preco="convite">R$ 39,90</b></span>
   <a class="bt bt-festa" href="/criar" tabindex="-1">Criar convite</a>
 </div>
 
@@ -197,13 +189,13 @@
     pedido = false;
     topo.classList.toggle('rolou', scrollY > 8);
     const passouHero = hero.getBoundingClientRect().bottom < 80, noFim = fim.getBoundingClientRect().top < innerHeight;
-    const ver = passouHero && !noFim; barra.classList.toggle('ver', ver); barra.setAttribute('aria-hidden', String(!ver));
+    const ver = passouHero && !noFim && document.getElementById('modelos').getBoundingClientRect().bottom < innerHeight - 50; barra.classList.toggle('ver', ver); barra.setAttribute('aria-hidden', String(!ver));
     barra.querySelector('a').tabIndex = ver ? 0 : -1;
   };
   addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }, { passive: true }); quadro();
 })();
 </script>
 <script type="module" src="/assets/js/config.js?v=12104be8"></script>
-<script type="module" src="/assets/js/landing.js?v=11618a54"></script>
+<script type="module" src="/assets/js/landing.js?v=b58469ac"></script>
 </body>
 </html>

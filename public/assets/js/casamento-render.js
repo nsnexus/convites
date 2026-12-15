@@ -82,7 +82,8 @@ export function renderizarCasamento(raiz, c, { modo = 'real', aoConfirmar, anima
     h('p', { class: 'cs-sub rv', text: capital(dt.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) }),
     h('h2', { class: 'cs-tit rv', text: rec.ativo ? 'Cerimônia e recepção' : 'Cerimônia' }),
     h('div', { class: 'cs-locais' }, card('Cerimônia', c.hora, c.local, c.endereco, 1, p.mapaLink), rec.ativo ? card('Recepção', rec.hora, rec.local, rec.endereco, 2, rec.mapaLink) : null),
-    h('div', { class: 'cs-bts rv' }, h('button', { class: 'cs-bt cheio', type: 'button', text: 'Salvar na agenda', onclick: () => agenda(c, dt, n1, n2) }))));
+    h('div', { class: 'cs-bts rv' }, b.rsvp?.ativo !== false ? h('button', { class: 'cs-bt', type: 'button', text: 'Confirmar presença', onclick: () => main.querySelector('#presenca')?.scrollIntoView() }) : null,
+      h('button', { class: 'cs-bt cheio', type: 'button', text: 'Salvar na agenda', onclick: () => agenda(c, dt, n1, n2) }))));
 
   // programação
   const prog = (b.programacao?.itens || []).filter(i => i.texto);

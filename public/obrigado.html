@@ -6,7 +6,7 @@
 <title>Pagamento | NS Convites</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=61a87fd0">
+<link rel="stylesheet" href="/assets/css/site.css?v=3582655d">
 <style>
 main{min-height:calc(100svh - 68px);display:grid;place-items:center;padding:32px 0 60px}
 .caixa{max-width:460px;width:100%;text-align:center}
@@ -29,10 +29,10 @@ main{min-height:calc(100svh - 68px);display:grid;place-items:center;padding:32px
 <body>
 <header class="topo"><div class="cont"><a class="marca" href="/">ns<b>.</b>convites</a><nav><a href="/conta">Meus convites</a></nav></div></header>
 <main class="cont">
-  <p class="carregando" id="carregando">Preparando o pagamento…</p>
+  <p class="carregando" role="status" id="carregando">Preparando o pagamento…</p>
 
   <div class="caixa" id="pagar" hidden>
-    <h1>Pague com Pix</h1>
+    <p class="rotulo-pedido">Pagamento · Etapa 1 de 2</p><h1>Pague com Pix</h1>
     <p class="tx" id="txPagar">Assim que o pagamento cair, o convite é liberado aqui mesmo.</p>
     <div class="valor" id="valor"></div>
     <div class="qr" id="qr" aria-label="QR code do Pix"></div>
@@ -43,12 +43,12 @@ main{min-height:calc(100svh - 68px);display:grid;place-items:center;padding:32px
       <li>Leia o QR code ou use o <b>Pix copia e cola</b>.</li>
       <li>Volte para esta página: ela atualiza sozinha.</li>
     </ol>
-    <div class="esperando"><i aria-hidden="true"></i><span id="txEspera">Aguardando o pagamento</span></div>
+    <div class="esperando" role="status"><i aria-hidden="true"></i><span id="txEspera">Aguardando o pagamento</span></div>
     <p style="margin-top:22px;font-size:.92rem"><a data-zap="Olá! Preciso de ajuda com o pagamento do meu convite." hidden>Problema com o pagamento? Fale no WhatsApp</a></p>
   </div>
 
   <div class="caixa" id="pronto" hidden>
-    <h1>Seu convite está no ar</h1>
+    <p class="rotulo-pedido">Compartilhamento · Etapa 2 de 2</p><h1>Seu convite está no ar</h1>
     <p class="tx" id="txtPronto"></p>
     <div class="link-convite" id="link"></div>
     <div class="bts">

@@ -1,3 +1,4 @@
+import { filtro } from './filtro.js?v=2cae5dde';
 import { Compositor, fotoExemplo } from './compositor.js?v=528ded9f';
 import { Rastreador } from './rastreador.js?v=d941cc90';
 import { reais } from './config.js?v=12104be8';
@@ -169,6 +170,7 @@ async function carregarModelos() {
     g.append(el('div', { className: `cartao-mod${m.ativo ? '' : ' inativo'}` }, el('img', { src: m.poster_url, alt: '', loading: 'lazy' }),
       el('div', { className: 'corpo' }, nome, cat, el('div', { className: 'tags' }, editar, tg('', 'ativo', 'Na vitrine', 'Fora da vitrine'), tg('', 'exclusivo', 'Exclusivo', 'Público'), apagar))));
   });
+  filtro($('filtrarAdmin'), g, modelos, true);
 }
 async function salvarModelo(m, campos, recarregar) {
   try { await api('modelos', { metodo: 'PATCH', corpo: { id: m.id, ...campos } }); Object.assign(m, campos); avisar('Modelo salvo.'); if (recarregar) carregarModelos(); }

@@ -1,3 +1,4 @@
+import { filtro } from './filtro.js?v=2cae5dde';
 import { CONFIG, reais, ligarSuporte } from './config.js?v=12104be8';
 ligarSuporte();
 const $ = id => document.getElementById(id);
@@ -78,6 +79,7 @@ async function abrir(slug) {
     d.querySelector('p').textContent = [x.presente && `Presente: ${x.presente}`, x.restricoes && `Restrição: ${x.restricoes}`, x.recado].filter(Boolean).join(' — ');
     r.append(d);
   });
+  filtro($('filtrarConta'), r, l);
   mostrar('telaConvite');
 }
 $('voltar').onclick = carregarLista;

@@ -1,6 +1,6 @@
 import { Compositor, carregarModelos, fotoExemplo } from './compositor.js?v=528ded9f';
-import { renderizarConvite, tituloDe } from './convite-render.js?v=72b4a0fd';
-import { renderizarCasamento, iniciaisCasal, nomesCasal } from './casamento-render.js?v=c5c2939d';
+import { renderizarConvite, tituloDe } from './convite-render.js?v=11001e5b';
+import { renderizarCasamento, iniciaisCasal, nomesCasal } from './casamento-render.js?v=28359cb7';
 import { ehCasamento, aplicarEstilo } from './estilos.js?v=3a93bdc8';
 import { CONFIG, reais } from './config.js?v=12104be8';
 
@@ -10,15 +10,20 @@ const slug = location.pathname.split('/').filter(Boolean).pop();
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Convite de exemplo (/c/exemplo), sem banco
+const dataExemplo = dias => {
+  const d = new Date();
+  d.setDate(d.getDate() + dias);
+  return d.toISOString().slice(0,10);
+};
 const EXEMPLO = {
   slug: 'exemplo', modelo: 'c9803844', homenageado: 'Laura', idade: '15', titulo: 'Os 15 anos da Laura',
-  data: '2026-12-12', hora: '20:00', local: 'Espaço Jardim das Flores', endereco: 'Rua das Acácias, 120, Centro',
+  data: dataExemplo(45), hora: '20:00', local: 'Espaço Jardim das Flores', endereco: 'Rua das Acácias, 120, Centro',
   recado: 'Venha celebrar comigo uma noite que eu sonhei a vida inteira.', foto_url: null, ajuste: { zoom: 1, x: .5, y: .5 },
   personalizacao: { estilo: 'princesa', blocos: {
     programacao: { ativo: true, itens: [{ hora: '20:00', texto: 'Recepção' }, { hora: '21:30', texto: 'Valsa' }, { hora: '22:00', texto: 'Jantar e pista' }] },
     traje: { ativo: true, texto: 'Esporte fino. Evite branco.', cores: ['#e0628f', '#f4c2d7', '#c9b8f2'] },
     presentes: { ativo: true, itens: ['Perfume', 'Bolsa', 'Vale-presente'], pix: 'laura15@exemplo.com', tamanhos: 'Roupa M, calçado 36' },
-    rsvp: { ativo: true, criancas: true, limite: 4, prazo: '2026-12-05' } } },
+    rsvp: { ativo: true, criancas: true, limite: 4, prazo: dataExemplo(38) } } },
 };
 
 let comp, modeloAtual, fotoAtual;

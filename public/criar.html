@@ -6,7 +6,7 @@
 <title>Monte seu convite | NS Convites</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=61a87fd0">
+<link rel="stylesheet" href="/assets/css/site.css?v=3582655d">
 <style>
 .criar{display:grid;grid-template-columns:360px 1fr;gap:56px;padding:28px 0 0;align-items:start}
 .lado{position:sticky;top:84px}
@@ -38,7 +38,7 @@
 .modelo-cat{font-size:.85rem;color:var(--tinta-2);margin-bottom:8px}
 .modelo-info .bt{padding:.55em 1em;font-size:.92rem}
 .modelo-info .bt[disabled]{display:none}
-.escolha{border:0;padding:0;width:min(720px,100vw);max-width:100vw;height:92svh;max-height:92svh;margin:auto auto 0;border-radius:22px 22px 0 0;background:#fbf7fc;color:var(--tinta);display:none;flex-direction:column;overflow:hidden}
+.escolha{border:0;padding:0;width:min(720px,100vw);max-width:100vw;height:92svh;max-height:92svh;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--papel);color:var(--tinta);display:none;flex-direction:column;overflow:hidden}
 .escolha[open]{display:flex;animation:escSobe .35s cubic-bezier(.2,.8,.2,1)}
 @media (min-width:760px){.escolha{margin:auto;border-radius:22px;height:min(88svh,820px)}}
 .escolha::backdrop{background:rgba(26,10,34,.55);backdrop-filter:blur(3px)}
@@ -137,6 +137,14 @@ body:not(.modo-casamento) .so-casamento,body.modo-casamento .so-festa{display:no
 }
 .fechar-fone{display:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:1.5rem;cursor:pointer}
 @media (max-width:900px){.fechar-fone{display:block}}
+
+#atalhos{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 8px}
+#atalhos button{border:1px solid var(--linha);border-radius:20px;font:600 14px DM;color:var(--tinta);padding:9px 13px;background:white;cursor:pointer}
+#atalhos button:hover{background:var(--lilas)}
+#escBusca{margin:6px 18px;padding:10px 14px;border-radius:12px;border:1px solid var(--linha);font:16px DM}
+.etapa{scroll-margin-top:80px}
+#form{min-width:0}
+.modelo-atual{border:1px solid var(--linha)}
 </style>
 </head>
 <body>
@@ -158,11 +166,12 @@ body:not(.modo-casamento) .so-casamento,body.modo-casamento .so-festa{display:no
 
   <form id="form" novalidate>
     <h1 id="titulo">Monte seu convite</h1>
-    <p class="sub-h" id="subtitulo">Tudo o que você muda aparece na prévia, do jeito que o convidado vai ver: abertura, foto e convite.</p>
+    <p class="sub-h" id="subtitulo">Escolha uma etapa para editar. A prévia acompanha suas alterações.</p>
     <div class="especial" id="especialInfo" hidden><strong>Pedido especial</strong><p id="especialDesc"></p></div>
 
+    <nav id="atalhos" aria-label="Etapas de criação"></nav>
     <section class="etapa">
-      <h2><span>1</span>Abertura e foto</h2>
+      <h2><span>1</span><b id="tit1">Abertura e foto</b></h2>
       <p class="dica so-festa">O vídeo abre o convite e termina com a foto na moldura.</p>
       <div class="modelo-atual">
         <img id="modeloCapa" alt="">
@@ -177,6 +186,7 @@ body:not(.modo-casamento) .so-casamento,body.modo-casamento .so-festa{display:no
           <div class="esc-palco-info"><small id="escCat"></small><b id="escNome"></b>
             <button type="button" class="bt bt-festa" id="escUsar">Usar esta abertura</button><span class="atual" id="escAtual" hidden>É a abertura do seu convite</span></div>
         </div>
+        <input type="search" id="escBusca" aria-label="Buscar abertura" placeholder="Buscar abertura">
         <div class="esc-cats" id="escCats" role="tablist"></div>
         <div class="esc-grade" id="escGrade"></div>
       </dialog>
@@ -300,6 +310,6 @@ body:not(.modo-casamento) .so-casamento,body.modo-casamento .so-festa{display:no
   </form>
 </div>
 </main>
-<script type="module" src="/assets/js/criar.js?v=0505293b"></script>
+<script type="module" src="/assets/js/criar.js?v=81e2b615"></script>
 </body>
 </html>

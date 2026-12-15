@@ -1,123 +1,135 @@
 import { Compositor, carregarModelos, fotoExemplo } from './compositor.js?v=528ded9f';
-import { ligarSuporte, ligarPrecos, carregarConfig } from './config.js?v=12104be8';
+import { ligarSuporte, ligarPrecos, carregarConfig, CONFIG, reais } from './config.js?v=12104be8';
 
+const $ = id => document.getElementById(id);
 const [dados] = await Promise.all([carregarModelos(), carregarConfig()]);
-const porId = Object.fromEntries(dados.modelos.map(m => [m.id, m]));
-
-// Foto: a do visitante (se ele testou) ou a de exemplo
-let foto = fotoExemplo();
-const salva = sessionStorage.getItem('fotoTeste');
-if (salva) foto = await carregarImg(salva);
-
-function carregarImg(src) { return new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.src = src; }); }
-
-// ---------- prévia do topo ----------
-const destaque = ['c9803844', 'db978e7e', 'cbb6b11a', '77916764'].map(id => porId[id]).filter(Boolean);
-if (!destaque.length) destaque.push(...dados.modelos.slice(0, 4));
-const hv = document.getElementById('heroVid');
-let hi = 0, hero;
-try {
-  hero = new Compositor(document.getElementById('heroCanvas'), hv, destaque[0]);
-  hero.definirFoto(foto);
-  hv.src = destaque[0].video; hv.play().catch(() => {});
-  hv.addEventListener('ended', () => { hi = (hi + 1) % destaque.length; ativarHero(); });
-} catch { document.getElementById('heroCanvas').replaceWith(Object.assign(document.createElement('img'), { src: destaque[0].poster, alt: '' })); }
-
-function ativarHero() {
-  hero.trocarModelo(destaque[hi]); hv.play().catch(() => {});
-  troca.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === hi));
-}
-const troca = document.getElementById('heroTroca');
-destaque.forEach((m, i) => {
-  const b = document.createElement('button');
-  b.setAttribute('aria-pressed', i === 0); b.setAttribute('aria-label', `Ver modelo ${m.nome}`);
-  b.innerHTML = `<img src="${m.poster}" alt="">`;
-  b.onclick = () => { hi = i; ativarHero(); };
-  troca.append(b);
-});
-
-document.getElementById('fotoTeste').addEventListener('change', async e => {
-  const f = e.target.files[0]; if (!f) return;
-  const url = URL.createObjectURL(f); const im = await carregarImg(url);
-  // reduz e guarda para reaproveitar na página de criação
-  const s = Math.min(1, 1000 / Math.max(im.width, im.height)), c = document.createElement('canvas');
-  c.width = im.width * s; c.height = im.height * s; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-  try { sessionStorage.setItem('fotoTeste', c.toDataURL('image/jpeg', .85)); } catch {}
-  foto = c; hero?.definirFoto(c);
-  // pula para o momento em que a foto aparece
-  hv.currentTime = Math.max(0, destaque[hi].inicio / 24 - .3); hv.play().catch(() => {});
-});
-
-
-ligarSuporte(); ligarPrecos();
-
-const trilho = document.getElementById('galeriaModelos');
-const filtros = document.getElementById('filtrosModelos');
-const anterior = document.getElementById('modelosAntes'), proximo = document.getElementById('modelosDepois');
-const categorias = Object.fromEntries(dados.categorias.map(c => [c.id, c.nome]));
-let categoria = '', tocando = null;
-function pararPrevia() {
-  if (!tocando) return;
-  tocando.video.pause(); tocando.video.hidden = true;
-  tocando.botao.textContent = 'Ver abertura';
-  tocando.botao.setAttribute('aria-pressed', 'false');
-  tocando = null;
-}
-function setas() {
-  anterior.disabled = trilho.scrollLeft < 2;
-  proximo.disabled = trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 2;
-}
-function pintarGaleria() {
-  pararPrevia(); trilho.replaceChildren();
-  const modelos = dados.modelos.filter(m => !categoria || m.categoria === categoria);
-  document.getElementById('modelosResumo').textContent = modelos.length + (modelos.length === 1 ? ' modelo' : ' modelos');
-  // primeiro cartão: convite exclusivo, feito do zero (vai para o WhatsApp)
-  const nomeCat = categorias[categoria];
-  const esp = document.createElement('article'); esp.className = 'galeria-card galeria-especial';
-  esp.innerHTML = `<div class="galeria-media"><div class="esp-arte" aria-hidden="true"><i></i><i></i><i></i><span>✦</span></div>
-    <div class="esp-chamada"><small>Feito só para você</small><strong>Seu tema, do seu jeito</strong></div></div>
-    <div class="galeria-texto"><h3>Convite exclusivo</h3><p>Abertura criada do zero${nomeCat ? ` para ${nomeCat.toLowerCase()}` : ''} · sob orçamento</p>
-    <a data-zap="" href="#precos">Pedir o meu</a></div>`;
-  esp.querySelector('[data-zap]').dataset.zap = `Olá! Quero um convite exclusivo${nomeCat ? ` de ${nomeCat}` : ''}, feito do zero.`;
-  trilho.append(esp); ligarSuporte(esp);
-  modelos.forEach(m => {
-    const card = document.createElement('article'); card.className = 'galeria-card';
-    const media = document.createElement('div'); media.className = 'galeria-media';
-    const img = Object.assign(document.createElement('img'), { src: m.poster, alt: m.nome, loading: 'lazy', decoding: 'async' });
-    const video = Object.assign(document.createElement('video'), { muted: true, playsInline: true, preload: 'none', hidden: true });
-    const play = document.createElement('button'); play.type = 'button'; play.className = 'galeria-play'; play.textContent = 'Ver abertura';
-    play.setAttribute('aria-label', 'Ver abertura: ' + m.nome); play.setAttribute('aria-pressed', 'false');
-    play.onclick = async () => {
-      if (tocando?.video === video) { pararPrevia(); return; }
-      pararPrevia(); hero && hv.pause();
-      tocando = { video, botao: play };
-      video.src ||= m.video; video.hidden = false;
-      play.textContent = 'Parar prévia'; play.setAttribute('aria-pressed', 'true');
-      try { await video.play(); } catch { if (tocando?.video === video) pararPrevia(); }
-    };
-    video.onended = () => { if (tocando?.video === video) pararPrevia(); };
-    media.append(img, video, play);
-    const texto = document.createElement('div'); texto.className = 'galeria-texto';
-    const nome = document.createElement('h3'); nome.textContent = m.nome;
-    const cat = document.createElement('p'); cat.textContent = categorias[m.categoria] || 'Convite personalizado';
-    const usar = document.createElement('a'); usar.href = '/criar?modelo=' + encodeURIComponent(m.id); usar.textContent = 'Usar este modelo';
-    texto.append(nome, cat, usar); card.append(media, texto); trilho.append(card);
+ligarSuporte();
+ligarPrecos();
+const cats = new Map(dados.categorias.map(c => [c.id, c.nome]));
+const preco = m => reais(m.tipo === 'selo' || m.categoria === 'casamento' ? CONFIG.precoCasamento : CONFIG.precoConvite);
+const caminho = m => '/criar?modelo=' + encodeURIComponent(m.id);
+const destaque = ['au29pc7z','h8z8lu2m','atelie10','c9803844','atelie19','atelie05','q6xr00ep']
+  .map(id => dados.modelos.find(m => m.id === id)).filter(Boolean);
+if (destaque.length < 3) destaque.splice(0, destaque.length, ...dados.modelos.slice(0, 6));
+let pos = 0;
+function folhear(passo) {
+  pos = (pos + passo + destaque.length) % destaque.length;
+  ['esquerda','centro','direita'].forEach((id,i) => {
+    const m = destaque[(pos + i - 1 + destaque.length) % destaque.length];
+    $(id).querySelector('img').src = m.poster;
+    $(id).querySelector('img').alt = m.nome;
   });
-  trilho.scrollLeft = 0;
-  requestAnimationFrame(setas);
+  $('legenda').textContent = destaque[pos].nome;
 }
-[{ id: '', nome: 'Todos' }, ...dados.categorias.filter(c => dados.modelos.some(m => m.categoria === c.id))].forEach(c => {
-  const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = c.nome;
-  bt.setAttribute('aria-pressed', String(c.id === categoria));
-  bt.onclick = () => {
+$('esquerda').onclick = $('voltar').onclick = () => folhear(-1);
+$('direita').onclick = $('avancar').onclick = () => folhear(1);
+$('centro').onclick = () => abrir(destaque[pos]);
+if (destaque.length) folhear(0);
+else document.querySelector('.mostruario').hidden = true;
+
+// Uma única prévia para a capa e o catálogo. Só baixa o vídeo sob demanda.
+const dialogo = $('amostra'), video = $('heroVid');
+let comp, atual, foto = fotoExemplo(), versao = 0;
+function tocar() {
+  video.play().catch(e => {
+    if (e.name !== 'AbortError') $('erroFoto').textContent = 'Não foi possível reproduzir. Tente novamente.';
+  });
+}
+async function abrir(m) {
+  const n = ++versao;
+  atual = m;
+  $('amostraNome').textContent = m.nome;
+  $('detalhe').textContent = cats.get(m.categoria) + ' · ' + preco(m);
+  $('usar').href = caminho(m);
+  $('erroFoto').textContent = '';
+  dialogo.showModal();
+  video.poster = m.poster;
+  try {
+    comp ??= new Compositor($('heroCanvas'), video, m);
+    comp.trocarModelo(m);
+    if (m.tipo === 'selo') await comp.definirIniciais('A & L');
+    else comp.definirFoto(foto);
+    if (n !== versao) {
+      if (atual?.tipo === 'foto') comp.definirFoto(foto);
+      return;
+    }
+  } catch {
+    $('heroCanvas').hidden = true;
+    video.hidden = false;
+    video.controls = true;
+    video.src = m.video;
+  }
+  $('teste').hidden = m.tipo === 'selo' || !video.hidden;
+  tocar();
+}
+dialogo.querySelector('.fechar').onclick = () => dialogo.close();
+dialogo.onclose = () => { ++versao; atual = null; video.pause(); };
+$('repetir').onclick = () => { video.currentTime = 0; tocar(); };
+$('enviarFoto').onclick = () => $('fotoTeste').click();
+$('fotoTeste').onchange = async e => {
+  const f = e.target.files[0], n = versao;
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  try {
+    const im = new Image();
+    im.src = url;
+    await im.decode();
+    if (n !== versao) return;
+    const s = Math.min(1, 1000 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+    c.width = im.width*s; c.height = im.height*s;
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    foto = c;
+    comp.definirFoto(c);
+    video.currentTime = Math.max(0, atual.inicio / atual.fps - .3);
+    tocar();
+    $('erroFoto').textContent = '';
+    try { sessionStorage.setItem('fotoTeste', c.toDataURL('image/jpeg',.85)); }
+    catch { $('erroFoto').textContent = 'Escolha a foto novamente ao personalizar.'; }
+  } catch { $('erroFoto').textContent = 'Escolha uma imagem válida em JPG ou PNG.'; }
+  finally { URL.revokeObjectURL(url); e.target.value = ''; }
+};
+
+const normal = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+let categoria = '', fila, indice;
+const trilho = $('galeriaModelos');
+function lote() {
+  const inicio = indice;
+  for (const m of fila.slice(indice, indice+10)) {
+    const card = document.createElement('article');
+    card.className = 'galeria-card';
+    card.innerHTML = '<button class="galeria-media"><img loading="lazy" alt=""><span aria-hidden="true"></span></button><div class="galeria-texto"><h3></h3><p></p><a>Personalizar →</a></div>';
+    card.querySelector('img').src = m.poster;
+    card.querySelector('button').setAttribute('aria-label','Ver abertura de ' + m.nome);
+    card.querySelector('button').onclick = () => abrir(m);
+    card.querySelector('h3').textContent = m.nome;
+    card.querySelector('p').textContent = cats.get(m.categoria) + ' · ' + preco(m);
+    card.querySelector('a').href = caminho(m);
+    trilho.append(card);
+    indice++;
+  }
+  $('mais').hidden = indice >= fila.length;
+  if (inicio) trilho.children[inicio].querySelector('button').focus();
+}
+function filtrar() {
+  const q = normal($('busca').value);
+  fila = dados.modelos.filter(m => (!categoria || categoria === m.categoria) &&
+    normal(m.nome + ' ' + cats.get(m.categoria)).includes(q));
+  indice = 0;
+  trilho.replaceChildren();
+  $('modelosResumo').textContent = fila.length ? fila.length + (fila.length === 1 ? ' modelo' : ' modelos') : 'Nenhum resultado. Tente outro nome ou selecione Todos.';
+  lote();
+}
+for (const c of [{ id:'', nome:'Todos' }, ...dados.categorias]) {
+  const b = document.createElement('button');
+  b.textContent = c.nome;
+  b.setAttribute('aria-pressed',String(!c.id));
+  b.onclick = () => {
     categoria = c.id;
-    filtros.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === bt)));
-    pintarGaleria();
+    for (const outro of $('filtrosModelos').children) outro.setAttribute('aria-pressed',String(outro === b));
+    filtrar();
   };
-  filtros.append(bt);
-});
-const mover = sinal => trilho.scrollBy({ left: sinal * Math.max(160, trilho.clientWidth * .8), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-anterior.onclick = () => mover(-1); proximo.onclick = () => mover(1);
-trilho.addEventListener('scroll', setas, { passive: true });
-window.addEventListener('resize', setas);
-pintarGaleria();
+  $('filtrosModelos').append(b);
+}
+$('busca').oninput = filtrar;
+$('mais').onclick = lote;
+filtrar();
