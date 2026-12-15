@@ -46,15 +46,31 @@ export function renderizarCasamento(raiz, c, { modo = 'real', aoConfirmar, anima
 
   // capa
   const dataCurta = `${String(dt.getDate()).padStart(2, '0')} . ${String(dt.getMonth() + 1).padStart(2, '0')} . ${dt.getFullYear()}`;
-  const capa = h('section', { class: 'cs-capa' }, ornamentos('te', 'td', 'be', 'bd'),
-    h('div', {}, h('p', { class: 'cs-sub', text: 'Nós vamos nos casar' }),
+  // Use a cena da abertura quando ela tem um quadro final adequado para a leitura.
+  const cenas = ['3sbbleuh','m2dmt5eh','pw024dd9','h8z8lu2m','q6xr00ep','au29pc7z'];
+  const padrao = {'cas-bordo':'pw024dd9','cas-salvia':'q6xr00ep','cas-rose':'3sbbleuh','cas-marinho':'h8z8lu2m','cas-marfim':'m2dmt5eh'};
+  const id = c.modelo_dados?.id || c.modelo;
+  const cena = cenas.includes(id) ? id : padrao[est.id];
+  main.dataset.cena = cena;
+  main.style.setProperty('--paisagem', 'url("/assets/jardins/' + cena + '.webp")');
+  const mes = dt.toLocaleDateString('pt-BR', { month: 'long' });
+  const dia = dt.toLocaleDateString('pt-BR', { weekday: 'long' });
+  const monograma = h('div', {class:'cs-brasao', 'aria-hidden':'true'}, h('span',{text:iniciaisCasal(c)}));
+  const capa = h('section', { class: 'cs-capa' },
+    h('div', {class:'cs-paisagem','aria-hidden':'true'}),
+    h('div', {class:'cs-poeira','aria-hidden':'true'}, Array.from({length:16},(_,i) =>
+      h('i',{style:'left:'+((i*37)%100)+'%;animation-delay:-'+(i*.93)+'s;animation-duration:'+(8+i%6)+'s'}))),
+    h('div', {class:'cs-folha'}, monograma,
+      h('p', { class:'cs-sub',text:'O casamento de' }),
       h('h1', { class: 'cs-nomes' }, h('span', { text: n1 }), h('span', { class: 'e', text: '&' }), h('span', { text: n2 })),
-      h('p', { class: 'cs-data', text: dataCurta })),
-    h('div', { class: 'cs-rolar', 'aria-hidden': 'true' }, 'role para baixo', h('i')));
+      h('time', {class:'cs-data', datetime:c.data},
+        h('span',{text:mes}), h('b',{text:String(dt.getDate()).padStart(2,'0')}),h('span',{text:dt.getFullYear()})),
+      h('p',{class:'cs-hora',text:capital(dia)+(c.hora?' às '+hm(c.hora):'')})),
+    h('button', { class:'cs-rolar', type:'button', onclick:()=>capa.nextElementSibling.scrollIntoView() }, 'Ler o convite',h('i')));
   main.append(capa);
 
   // convite
-  const textoConvite = b.convite?.texto || 'Com a bênção de Deus e de nossas famílias, temos a alegria de convidar você para celebrar conosco o dia em que uniremos nossas vidas.';
+  const textoConvite = b.convite?.texto || c.recado || 'Com a bênção de Deus e de nossas famílias, temos a alegria de convidar você para celebrar conosco o dia em que uniremos nossas vidas.';
   main.append(h('section', { class: 'cs-sec' },
     h('div', { class: 'cs-papel-caixa rv papel' },
       h('div', { class: 'cs-selo', 'aria-hidden': 'true' }, h('span', { text: iniciaisCasal(c) })),
@@ -64,12 +80,12 @@ export function renderizarCasamento(raiz, c, { modo = 'real', aoConfirmar, anima
       h('p', { class: 'cs-assina', text: `${n1} & ${n2}` })))));
 
   // contagem
-  if (b.contagem !== false) {
+  if (b.contagem !== false && dt > Date.now()) {
     const meds = ['dias', 'horas', 'min', 'seg'].map((n, i) => h('div', { class: 'cs-med rv zoom', 'data-atraso': i + 1 }, h('b', { text: '0' }), h('small', { text: n })));
     const tick = () => { const s = Math.max(0, Math.floor((dt - Date.now()) / 1000)); [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60].forEach((v, i) => meds[i].firstChild.textContent = v); };
     tick(); const rel = setInterval(tick, 1000);
     const antes = limpar; limpar = () => { clearInterval(rel); antes(); };
-    main.append(h('section', { class: 'cs-sec' }, h('p', { class: 'cs-sub rv', text: 'Falta pouco' }), h('h2', { class: 'cs-tit rv', text: 'Contagem regressiva' }), h('div', { class: 'cs-contagem' }, meds)));
+    main.append(h('section', { class: 'cs-sec' }, h('p', { class: 'cs-sub rv', text: 'Para o nosso sim' }), h('div', { class: 'cs-contagem' }, meds)));
   }
 
   // cerimônia e recepção
@@ -78,7 +94,7 @@ export function renderizarCasamento(raiz, c, { modo = 'real', aoConfirmar, anima
     h('strong', { text: local || 'Local' }), end ? h('span', { class: 'end', text: end }) : null,
     h('div', { class: 'cs-bts' }, b.mapa !== false && end ? h('a', { class: 'cs-bt', target: '_blank', rel: 'noopener', href: urlMapa(local, end, link), text: 'Como chegar' }) : null));
   const rec = b.recepcao || {};
-  main.append(h('section', { class: 'cs-sec' }, h('div', { class: 'cs-div rv', 'aria-hidden': 'true', text: '❦' }),
+  main.append(h('section', { class: 'cs-sec' }, h('div', { class: 'cs-vinheta rv', 'aria-hidden':'true' }),
     h('p', { class: 'cs-sub rv', text: capital(dt.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) }),
     h('h2', { class: 'cs-tit rv', text: rec.ativo ? 'Cerimônia e recepção' : 'Cerimônia' }),
     h('div', { class: 'cs-locais' }, card('Cerimônia', c.hora, c.local, c.endereco, 1, p.mapaLink), rec.ativo ? card('Recepção', rec.hora, rec.local, rec.endereco, 2, rec.mapaLink) : null),
@@ -131,7 +147,7 @@ export function renderizarCasamento(raiz, c, { modo = 'real', aoConfirmar, anima
   if (b.rsvp?.ativo !== false) main.append(blocoRsvp(c, b, { previa, aoConfirmar, n1, n2 }));
 
   // fim
-  main.append(h('section', { class: 'cs-sec cs-fim' }, ornamentos('be', 'bd'),
+  main.append(h('section', { class: 'cs-sec cs-fim' },
     h('p', { class: 'cs-sub rv', text: p.encerramento || 'Esperamos você' }),
     h('h2', { class: 'cs-nomes rv' }, h('span', { text: n1 }), h('span', { class: 'e', text: '&' }), h('span', { text: n2 })),
     h('p', { class: 'cs-data rv', text: dataCurta })),
@@ -184,7 +200,7 @@ function animar(main, capa, prog, { estatico, espera }) {
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (estatico || reduz) { capa.classList.add('ativa'); main.querySelectorAll('.rv').forEach(el => el.classList.add('visto')); }
   let vivo = true;
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -6% 0px' });
   // a capa espera a fonte dos nomes e o fim da transição do vídeo
   if (!estatico && !reduz) espera.then(() => { if (!vivo) return; capa.classList.add('ativa'); main.querySelectorAll('.rv').forEach(el => io.observe(el)); });
   { const antes = limpar; limpar = () => { vivo = false; io.disconnect(); antes(); }; }

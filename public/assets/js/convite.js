@@ -1,6 +1,6 @@
 import { Compositor, carregarModelos, fotoExemplo } from './compositor.js?v=528ded9f';
 import { renderizarConvite, tituloDe } from './convite-render.js?v=11001e5b';
-import { renderizarCasamento, iniciaisCasal, nomesCasal } from './casamento-render.js?v=28359cb7';
+import { renderizarCasamento, iniciaisCasal, nomesCasal } from './casamento-render.js?v=0f702077';
 import { ehCasamento, aplicarEstilo } from './estilos.js?v=3a93bdc8';
 import { CONFIG, reais } from './config.js?v=12104be8';
 

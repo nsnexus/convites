@@ -177,7 +177,7 @@ a.marca{display:inline-flex;align-items:center;font:400 1.56rem Editorial,serif;
 a.marca:before{content:"";background:url(/favicon.svg) center/contain no-repeat;width:33px;height:33px;margin-right:8px}
 .topo nav{font-size:.91rem;gap:22px}
 .topo .bt{padding:13px 21px}
-body:not(.landing) main:not(.cv) h1{font-family:Editorial,serif;font-weight:400}
+body:not(.landing) main:not(.cv,.cs) h1{font-family:Editorial,serif;font-weight:400}
 input,textarea,select{accent-color:var(--festa)}
 @media(max-width:960px){.topo nav:first-of-type:not(:last-child){display:none}}
 @media(max-width:720px){.topo .cont{height:64px}a.marca{font-size:1.27rem}a.marca:before{width:26px;height:26px;margin-right:5px}
