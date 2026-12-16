@@ -25,6 +25,7 @@ main{min-height:calc(100svh - 68px);display:grid;place-items:center;padding:32px
 .bts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .carregando{color:var(--tinta-2)}
 </style>
+<script src="/assets/js/pixel.js?v=d2feb5e4"></script>
 </head>
 <body>
 <header class="topo"><div class="cont"><a class="marca" href="/">ns<b>.</b>convites</a><nav><a href="/conta">Meus convites</a></nav></div></header>
@@ -71,6 +72,7 @@ const mostrar = t => ['carregando', 'pagar', 'pronto', 'erro'].forEach(x => $(x)
 const falha = (tit, tx) => { $('erroTit').textContent = tit; $('erroTx').textContent = tx; mostrar('erro'); };
 
 function pronto(j) {
+  if (j.valor_centavos) window.nsPixel?.('Purchase', { value: j.valor_centavos / 100, currency: 'BRL', content_type: 'product' }, id);
   const link = `${location.origin}/c/${j.slug}`;
   $('txtPronto').textContent = `O convite de ${j.homenageado} foi liberado. Também mandamos o link para ${j.email}.`;
   $('link').textContent = link; $('abrir').href = link;
@@ -94,6 +96,7 @@ async function iniciar() {
   if (p.pago) return pronto(await consultar());
   if (!r.ok) return falha('Pagamento indisponível', p.erro || 'Tente de novo em instantes.');
   $('valor').textContent = reais(p.valor_centavos);
+  window.nsPixel?.('InitiateCheckout', { value: p.valor_centavos / 100, currency: 'BRL' }, id);
   $('codigo').textContent = p.pixCopiaECola;
   const q = qrcode(0, 'M'); q.addData(p.pixCopiaECola); q.make();
   $('qr').innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true });

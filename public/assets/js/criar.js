@@ -452,6 +452,7 @@ $('form').onsubmit = async e => {
   try {
     const r = await fetch('/api/convites', { method: 'POST', body: fd }); const j = await r.json();
     if (!r.ok) throw new Error(j.erro || 'Não foi possível salvar o pedido.');
+    window.nsPixel?.('AddToCart', { content_name: modelo.id, content_type: 'product', currency: 'BRL' }, j.id);
     // o pedido já foi salvo: se o navegador bloquear o armazenamento, segue mesmo assim (não pode virar pedido duplicado)
     try { const meus = JSON.parse(localStorage.getItem('nsPedidos') || '{}'); meus[j.slug] = { id: j.id, token: j.token }; localStorage.setItem('nsPedidos', JSON.stringify(meus)); sessionStorage.removeItem('fotoTeste'); } catch {}
     location.href = `/c/${j.slug}`;
