@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Convite – Miquéias 5 anos">
+<meta property="og:description" content="Domingo, 28/02 às 12h • Recanto João e Maria">
+<title>Convite Miquéias 5 anos</title>
+<meta name="claude:search" content="Convite de aniversário infantil interativo com tema de sol, em tons de azul-céu, amarelo e laranja, com balões, nuvens e um sol sorridente. O convidado abre o convite, vê fotos, a contagem regressiva, data, horário e local com botões de mapa e agenda, e confirma presença por WhatsApp. Parecido com um convite digital de festa ou site de aniversário.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#9fd4f6,#12345c);--sky2:light-dark(#d9effd,#0c2442);--card:light-dark(#fff,#173e6b);--ink:light-dark(#1f4f8f,#e9f4ff);--soft:light-dark(#3f86d9,#9fd0ff);--yel:#ffd23f;--ora:#f39a14;--blu:#3f86d9;--cloud:light-dark(#fff,#2a5688)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{overflow-x:clip}
+body{margin:0;background:var(--sky2);color:var(--ink);font:17px/1.55 Fredoka,system-ui,sans-serif;overflow-x:clip}
+h2{font:400 clamp(34px,8vw,48px)/1.1 Pacifico,cursive;color:var(--blu);margin:0 0 18px;text-align:center}
+:root[data-theme=dark] h2{color:#9fd0ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#9fd0ff}}
+section{padding:56px 18px;position:relative}.wrap{max-width:560px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:600 17px Fredoka,sans-serif;text-decoration:none;cursor:pointer;background:var(--ora);color:#fff;box-shadow:0 5px 0 #d07c06}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,label.opt:focus-within{outline:3px solid var(--blu);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <defs>
+    <radialGradient id="sg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff29e"/><stop offset="1" stop-color="#ffc83a"/></radialGradient>
+    <symbol id="sun" viewBox="-110 -110 220 220">
+      <defs><path id="rl" d="M0 -70V-101" stroke="#ffc02e" stroke-width="13" stroke-linecap="round"/><path id="rs" d="M0 -70V-90" stroke="#ffd95a" stroke-width="11" stroke-linecap="round"/></defs><g class="rays"><use href="#rl" transform="rotate(0.0)"/><use href="#rs" transform="rotate(22.5)"/><use href="#rl" transform="rotate(45.0)"/><use href="#rs" transform="rotate(67.5)"/><use href="#rl" transform="rotate(90.0)"/><use href="#rs" transform="rotate(112.5)"/><use href="#rl" transform="rotate(135.0)"/><use href="#rs" transform="rotate(157.5)"/><use href="#rl" transform="rotate(180.0)"/><use href="#rs" transform="rotate(202.5)"/><use href="#rl" transform="rotate(225.0)"/><use href="#rs" transform="rotate(247.5)"/><use href="#rl" transform="rotate(270.0)"/><use href="#rs" transform="rotate(292.5)"/><use href="#rl" transform="rotate(315.0)"/><use href="#rs" transform="rotate(337.5)"/></g>
+      <circle r="62" fill="url(#sg)" stroke="#f5a623" stroke-width="2.5"/>
+      <g class="eyes" fill="#6b3a1a"><ellipse cx="-20" cy="-6" rx="5.5" ry="6.5"/><ellipse cx="20" cy="-6" rx="5.5" ry="6.5"/></g>
+      <path d="M-18 12 Q0 30 18 12" fill="none" stroke="#6b3a1a" stroke-width="4.5" stroke-linecap="round"/>
+      <ellipse cx="-35" cy="12" rx="9" ry="6" fill="#ff8c78" opacity=".55"/><ellipse cx="35" cy="12" rx="9" ry="6" fill="#ff8c78" opacity=".55"/>
+    </symbol>
+    <symbol id="cloud" viewBox="0 0 200 100"><path d="M30 92a28 28 0 0 1 4-55 40 40 0 0 1 72-18 34 34 0 0 1 58 22 26 26 0 0 1 6 51z" fill="var(--cloud)"/></symbol>
+  </defs>
+</svg>
+
+<style>
+#intro{display:none}
+.js #intro:not([hidden]){display:grid;position:fixed;inset:0;z-index:20;place-items:center;align-content:center;gap:22px;text-align:center;padding:24px;background:radial-gradient(circle at 50% 42%,#fff6c9 0,var(--sky) 55%);transition:opacity .7s,transform .9s cubic-bezier(.6,0,.3,1)}
+#intro.gone{opacity:0;transform:translateY(-100%);pointer-events:none}
+#intro svg{width:min(62vw,270px);height:auto;animation:breathe 2.4s ease-in-out infinite}
+#intro.go svg{animation:burst .8s ease-in forwards}
+#intro p{margin:0;font:400 clamp(26px,7vw,38px)/1.2 Pacifico,cursive;color:#1f4f8f}
+#intro small{font-size:15px;color:#1f4f8f}
+.rays{transform-box:fill-box;transform-origin:center;animation:spin 30s linear infinite}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{transform:scale(1.06)}}
+@keyframes burst{to{transform:scale(6);opacity:0}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.js body.locked{overflow:hidden}
+</style>
+<div id="intro" role="dialog" aria-label="Abrir convite">
+  <svg viewBox="0 0 220 220" aria-hidden="true"><use href="#sun" width="220" height="220"/></svg>
+  <p>Você recebeu um convite especial</p>
+  <button class="btn" id="abrir">Abrir o convite</button>
+  <small>Toque para abrir</small>
+</div>
+
+<style>
+#hero{padding:0 18px 160px;background:linear-gradient(var(--sky),var(--sky2));text-align:center;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+#balloons{overflow:hidden;width:calc(100% + 36px);max-width:none;margin:0 -18px;height:clamp(150px,30vw,230px);display:block}
+#hero .sun{width:min(64vw,300px);height:auto;margin-top:-6px;filter:drop-shadow(0 0 30px #ffe27a)}
+#hero h1{margin:4px 0 0;font:400 clamp(58px,17vw,96px)/1.15 Pacifico,cursive;color:#2f74c9;text-shadow:0 4px 0 #fff}
+:root[data-theme=dark] #hero h1{color:#fff;text-shadow:0 4px 0 #3f86d9}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #hero h1{color:#fff;text-shadow:0 4px 0 #3f86d9}}
+.badge{display:inline-block;margin-top:6px;padding:6px 26px;border-radius:999px;background:var(--ora);color:#fff;font:700 clamp(24px,6vw,32px)/1.3 Fredoka,sans-serif;box-shadow:0 5px 0 #d07c06}
+.lead{max-width:440px;margin:26px auto 0;font-size:clamp(19px,4.8vw,22px);font-weight:500;line-height:1.45}
+.lead b{color:var(--ora);font-weight:700}
+.clouds{position:absolute;left:0;right:0;bottom:-2px;height:140px;pointer-events:none}
+.clouds svg{position:absolute;bottom:0;height:auto}
+.drift{position:absolute;opacity:.85;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(40px)}}
+.hot{position:absolute;right:5%;top:190px;width:58px;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+</style>
+<header id="hero">
+  <svg id="balloons" viewBox="0 -10 720 220" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+  <svg class="drift" style="left:4%;top:250px;width:110px" viewBox="0 0 200 100" aria-hidden="true"><use href="#cloud"/></svg>
+  <svg class="drift" style="right:2%;top:340px;width:90px;animation-duration:22s" viewBox="0 0 200 100" aria-hidden="true"><use href="#cloud"/></svg>
+  <svg class="hot" viewBox="0 0 60 92" aria-hidden="true"><path d="M30 62C14 52 3 38 3 24 3 10 15 2 30 2s27 8 27 22c0 14-11 28-27 38z" fill="#fff" stroke="#2867b4" stroke-width="2"/><path d="M30 2c-8 6-12 18-12 24s5 24 12 36c7-12 12-30 12-36S38 8 30 2z" fill="#3f86d9"/><path d="M24 62l2 14M36 62l-2 14" stroke="#8a5a2b" stroke-width="1.6"/><rect x="23" y="75" width="14" height="11" rx="3" fill="#c98a4b"/></svg>
+  <svg class="sun" viewBox="0 0 220 220" role="img" aria-label="Sol sorridente"><use href="#sun" width="220" height="220"/></svg>
+  <h1>Miquéias</h1>
+  <span class="badge">5 anos</span>
+  <p class="lead">“Meu filho é o meu <b>sol</b>, que brilha todos os dias na minha vida.”</p>
+  <div class="clouds" aria-hidden="true">
+    <svg style="left:-6%;width:46%" viewBox="0 0 200 100"><use href="#cloud"/></svg>
+    <svg style="left:28%;width:50%" viewBox="0 0 200 100"><use href="#cloud"/></svg>
+    <svg style="right:-8%;width:48%" viewBox="0 0 200 100"><use href="#cloud"/></svg>
+  </div>
+</header>
+
+<style>
+#fotos{background:var(--sky2)}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-width:none}
+.gal figure{flex:0 0 78%;max-width:340px;margin:0;scroll-snap-align:center;text-align:center}
+.ph{aspect-ratio:1;border-radius:50%;border:10px solid #fff;outline:6px solid var(--ora);margin:6px;background:linear-gradient(#ddeffc,#b9daf4) center/cover;display:grid;place-items:end center;overflow:hidden;box-shadow:0 10px 24px #1f4f8f22}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.vazio{background:radial-gradient(circle at 50% 40%,#fff 16%,#fff0 16.6%),radial-gradient(ellipse 34% 26% at 50% 100%,#fff 98%,#fff0 100%),linear-gradient(#ddeffc,#b9daf4)}
+.gal figure:nth-child(2) .ph{outline-color:var(--blu)}
+.gal figcaption{margin-top:14px;font-weight:600;font-size:19px;color:var(--soft)}
+.galnav{display:flex;justify-content:center;gap:12px}
+.galnav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--card);color:var(--blu);font:700 22px Fredoka;box-shadow:0 3px 10px #1f4f8f22;cursor:pointer}
+.note{font-size:14px;text-align:center;opacity:.75;margin:10px 0 0}
+</style>
+<section id="fotos">
+  <div class="wrap">
+    <h2>Meu solzinho</h2>
+    <div class="gal" id="gal" tabindex="0" aria-label="Fotos"></div>
+    <div class="galnav"><button id="prev" aria-label="Foto anterior">‹</button><button id="next" aria-label="Próxima foto">›</button></div>
+    <p class="note" id="fotonote">Espaço reservado para as fotos do Miquéias.</p>
+  </div>
+</section>
+
+<style>
+#conta{background:var(--yel);color:#7a4300;text-align:center}
+#conta h2{color:#e07f00}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:460px;margin:0 auto}
+.cd div{background:#fff;border-radius:22px;padding:14px 4px 10px;box-shadow:0 6px 0 #f0b400}
+.cd b{display:block;font:700 clamp(30px,9vw,44px)/1 Fredoka;color:var(--blu)}
+.cd span{font-size:14px;font-weight:600;color:#a26200}
+#hoje{display:none;font:400 32px Pacifico,cursive;color:#e07f00}
+</style>
+<section id="conta">
+  <h2>Faltam</h2>
+  <div class="cd" id="cd">
+    <div><b id="d">–</b><span>dias</span></div><div><b id="h">–</b><span>horas</span></div>
+    <div><b id="m">–</b><span>min</span></div><div><b id="s">–</b><span>seg</span></div>
+  </div>
+  <p id="hoje">Chegou o grande dia!</p>
+</section>
+
+<style>
+#quando{background:var(--sky)}
+.card{background:var(--card);border-radius:30px;padding:28px 22px;box-shadow:0 12px 30px #1f4f8f26;text-align:center}
+.dia{font:700 22px Fredoka;color:var(--soft);letter-spacing:.02em}
+.data{font:700 clamp(36px,10vw,52px)/1.1 Fredoka;color:var(--ora);margin:2px 0}
+.hora{font:400 30px Pacifico,cursive;color:var(--blu)}
+.sep{height:2px;background:repeating-linear-gradient(90deg,var(--yel) 0 10px,transparent 10px 18px);margin:22px 0}
+.local{font:700 24px/1.25 Fredoka;margin:6px 0}
+.end{margin:0 0 20px;font-size:17px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn.sec{background:var(--blu);box-shadow:0 5px 0 #2867b4}
+</style>
+<section id="quando">
+  <div class="wrap">
+    <h2>Quando e onde</h2>
+    <div class="card">
+      <div class="dia">Domingo</div>
+      <div class="data">28 de fevereiro</div>
+      <div class="hora">às 12h</div>
+      <div class="sep"></div>
+      <svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><path d="M17 39C6 26 2 19 2 14a15 15 0 0 1 30 0c0 5-4 12-15 25z" fill="#f39a14"/><circle cx="17" cy="14" r="6" fill="#fff"/></svg>
+      <p class="local">Recanto João e Maria</p>
+      <p class="end">Rua Frei Galvão, 366 – Jacaré<br>Cabreúva/SP – 13315-000</p>
+      <div class="acts">
+        <a class="btn sec" id="maps">Abrir no Maps</a>
+        <a class="btn sec" id="waze">Ir com Waze</a>
+        <a class="btn" id="agenda">Salvar na agenda</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#rsvp{background:var(--sky2)}
+form{display:grid;gap:18px}
+label.f{display:grid;gap:6px;font-weight:600}
+input[type=text],textarea{width:100%;min-height:50px;padding:12px 16px;border-radius:16px;border:2px solid light-dark(#cfe5f7,#2f5f95);background:var(--card);color:var(--ink);font:16px Fredoka,sans-serif}
+textarea{min-height:90px;resize:vertical}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.opt{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:16px;border:2px solid light-dark(#cfe5f7,#2f5f95);background:var(--card);font-weight:600;cursor:pointer;text-align:center;padding:4px 10px}
+label.opt input{position:absolute;opacity:0}
+label.opt:has(input:checked){background:var(--blu);border-color:var(--blu);color:#fff}
+.qtd{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.step{background:var(--card);border-radius:16px;padding:10px;text-align:center;font-weight:600;border:2px solid light-dark(#cfe5f7,#2f5f95)}
+.step div{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
+.step button{width:44px;height:44px;border-radius:50%;border:0;background:var(--yel);color:#7a4300;font:700 22px Fredoka;cursor:pointer}
+.step input{width:3ch;border:0;background:none;text-align:center;font:700 24px Fredoka;color:var(--ink)}
+#vai.hide{display:none}
+#enviar{width:100%;min-height:56px;font-size:19px}
+#enviar[aria-disabled=true]{opacity:.55;pointer-events:none}
+.msg{font-size:15px;text-align:center;margin:0}
+</style>
+<section id="rsvp">
+  <div class="wrap">
+    <h2>Confirme sua presença</h2>
+    <form id="form">
+      <label class="f">Seu nome<input type="text" id="nome" autocomplete="name" placeholder="Nome e sobrenome"></label>
+      <div class="opts" role="radiogroup" aria-label="Você vai?">
+        <label class="opt"><input type="radio" name="vai" id="sim" value="sim" checked>Sim, eu vou!</label>
+        <label class="opt"><input type="radio" name="vai" id="nao" value="nao">Não poderei ir</label>
+      </div>
+      <div class="qtd" id="vai">
+        <div class="step">Adultos<div><button type="button" data-t="adultos" data-d="-1" aria-label="Menos adultos">−</button><input id="adultos" value="1" inputmode="numeric" aria-label="Adultos"><button type="button" data-t="adultos" data-d="1" aria-label="Mais adultos">+</button></div></div>
+        <div class="step">Crianças<div><button type="button" data-t="criancas" data-d="-1" aria-label="Menos crianças">−</button><input id="criancas" value="0" inputmode="numeric" aria-label="Crianças"><button type="button" data-t="criancas" data-d="1" aria-label="Mais crianças">+</button></div></div>
+      </div>
+      <label class="f">Recado para o Miquéias (opcional)<textarea id="recado" placeholder="Deixe um carinho para o aniversariante"></textarea></label>
+      <a class="btn" id="enviar" aria-disabled="true">Confirmar pelo WhatsApp</a>
+      <p class="msg" id="msg">Escreva seu nome para confirmar. A mensagem abre pronta no WhatsApp (11) 99751-4676.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{background:linear-gradient(var(--sky2),var(--sky));text-align:center;padding:50px 18px 130px;position:relative;overflow:hidden}
+footer svg.s{width:150px;height:auto}
+footer p{margin:6px 0 0;font:400 clamp(40px,11vw,58px)/1.15 Pacifico,cursive;color:var(--blu)}
+footer small{display:block;margin-top:8px;font-weight:600;color:var(--soft)}
+</style>
+<footer>
+  <svg class="s" viewBox="0 0 220 220" aria-hidden="true"><use href="#sun" width="220" height="220"/></svg>
+  <p>Esperamos você!</p>
+  <small>Domingo, 28/02 às 12h • Recanto João e Maria</small>
+  <div class="clouds" aria-hidden="true">
+    <svg style="left:-8%;width:50%" viewBox="0 0 200 100"><use href="#cloud"/></svg>
+    <svg style="left:30%;width:46%" viewBox="0 0 200 100"><use href="#cloud"/></svg>
+    <svg style="right:-6%;width:46%" viewBox="0 0 200 100"><use href="#cloud"/></svg>
+  </div>
+</footer>
+
+<script>
+{
+// ===== Dados do convite (troque aqui) =====
+const C = {
+  nome: 'Miquéias',
+  inicio: Date.UTC(2027, 1, 28, 15, 0, 0), // 28/02/2027 12:00 (Brasília)
+  fim: Date.UTC(2027, 1, 28, 19, 0, 0),
+  local: 'Recanto João e Maria',
+  endereco: 'Rua Frei Galvão, 366 - Jacaré, Cabreúva - SP, 13315-000',
+  whatsapp: '5511997514676',
+  fotos: [ // coloque aqui as fotos (url ou data:image/jpeg;base64,...)
+    { src: '', legenda: 'O dia em que o sol chegou' },
+    { src: '', legenda: 'Crescendo e brilhando' },
+    { src: '', legenda: '5 anos iluminando tudo' }
+  ]
+};
+const $ = id => document.getElementById(id);
+
+// abertura
+const intro = $('intro');
+document.body.classList.add('locked');
+$('abrir').addEventListener('click', () => {
+  intro.classList.add('go');
+  setTimeout(() => { intro.classList.add('gone'); document.body.classList.remove('locked'); setTimeout(() => intro.hidden = true, 900); }, 450);
+});
+
+// balões
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const cols = ['#ffd23f', '#f9a21b', '#8fc8ee', '#3f86d9', '#ffd23f', '#a9d6f5', '#ffb32e'];
+const bs = [];
+for (let i = 0; i < 110; i++) {
+  const x = rnd() * 780 - 30, r = [16, 22, 28, 34, 40, 48, 56][Math.floor(rnd() * 7)];
+  const y = rnd() * 105 - 15 + 25 * Math.sin(x / 110);
+  bs.push({ x, y, r, c: cols[Math.floor(rnd() * cols.length)] });
+}
+bs.sort((a, b) => b.r - a.r);
+$('balloons').innerHTML = '<defs><radialGradient id="bl" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>' +
+  bs.map(b => `<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${b.r}" fill="${b.c}"/><circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${b.r}" fill="url(#bl)"/>`).join('');
+
+// fotos
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const gal = $('gal');
+gal.innerHTML = C.fotos.map(f => `<figure><div class="ph${f.src ? '' : ' vazio'}">${f.src ? `<img src="${esc(f.src)}" alt="${esc(f.legenda)}">` : ''}</div><figcaption>${esc(f.legenda)}</figcaption></figure>`).join('');
+if (C.fotos.every(f => f.src)) $('fotonote').remove();
+let cur = 0;
+const go = d => { cur = Math.max(0, Math.min(C.fotos.length - 1, cur + d)); gal.children[cur].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); };
+$('prev').addEventListener('click', () => go(-1));
+$('next').addEventListener('click', () => go(1));
+gal.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+gal.addEventListener('scroll', () => { const w = gal.children[0].offsetWidth + 16; cur = Math.round(gal.scrollLeft / w); }, { passive: true });
+
+// contagem
+const pad = n => String(n).padStart(2, '0');
+const tick = () => {
+  let t = Math.max(0, C.inicio - Date.now()) / 1000;
+  if (t <= 0) { $('cd').style.display = 'none'; $('hoje').style.display = 'block'; return; }
+  $('d').textContent = Math.floor(t / 86400); $('h').textContent = pad(Math.floor(t % 86400 / 3600));
+  $('m').textContent = pad(Math.floor(t % 3600 / 60)); $('s').textContent = pad(Math.floor(t % 60));
+};
+tick(); setInterval(tick, 1000);
+
+// mapa e agenda
+const q = encodeURIComponent(C.local + ', ' + C.endereco);
+$('maps').href = 'https://www.google.com/maps/search/?api=1&query=' + q;
+$('waze').href = 'https://waze.com/ul?q=' + encodeURIComponent(C.endereco) + '&navigate=yes';
+const g = ms => new Date(ms).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+$('agenda').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Aniversário de 5 anos do ' + C.nome) +
+  '&dates=' + g(C.inicio) + '/' + g(C.fim) + '&location=' + q;
+
+// confirmação
+const n = id => Math.max(0, parseInt($(id).value, 10) || 0);
+document.querySelectorAll('.step button').forEach(b => b.addEventListener('click', () => {
+  const el = $(b.dataset.t); el.value = Math.max(b.dataset.t === 'adultos' ? 1 : 0, n(b.dataset.t) + +b.dataset.d); upd();
+}));
+const upd = () => {
+  const nome = $('nome').value.trim(), vai = $('sim').checked;
+  $('vai').classList.toggle('hide', !vai);
+  const linhas = vai
+    ? [`Olá! Confirmo presença no aniversário de 5 anos do ${C.nome} ☀️`, `Nome: ${nome}`, `Adultos: ${n('adultos')}`, `Crianças: ${n('criancas')}`]
+    : [`Olá! Infelizmente não poderei ir ao aniversário do ${C.nome}.`, `Nome: ${nome}`];
+  const rec = $('recado').value.trim(); if (rec) linhas.push(`Recado: ${rec}`);
+  const ok = nome.length > 1;
+  const a = $('enviar');
+  a.setAttribute('aria-disabled', ok ? 'false' : 'true');
+  if (ok) a.href = `https://wa.me/${C.whatsapp}?text=` + encodeURIComponent(linhas.join('\n')); else a.removeAttribute('href');
+  $('msg').textContent = ok ? 'Toque no botão: a mensagem abre pronta no WhatsApp (11) 99751-4676. Depois é só enviar.' : 'Escreva seu nome para confirmar. A mensagem abre pronta no WhatsApp (11) 99751-4676.';
+};
+$('form').addEventListener('input', upd);
+$('form').addEventListener('change', upd);
+$('form').addEventListener('submit', e => e.preventDefault());
+upd();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
